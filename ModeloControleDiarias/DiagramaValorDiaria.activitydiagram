@@ -1,0 +1,181 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<activityRootModel xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" xmlns:dm1="http://schemas.microsoft.com/dsltools/Kernel" xmlns:dm2="http://schemas.microsoft.com/dsltools/Component" xmlns:dm3="http://schemas.microsoft.com/dsltools/UseCase" xmlns:dm4="http://schemas.microsoft.com/dsltools/Activity" xmlns:dm5="http://schemas.microsoft.com/dsltools/Interaction" xmlns:dm6="http://schemas.microsoft.com/dsltools/UmlModelLibrary" xmlns:dm7="http://schemas.microsoft.com/dsltools/UmlDiagrams" xmlns:dm8="http://schemas.microsoft.com/dsltools/ModelStore" xmlns:dm9="http://schemas.microsoft.com/dsltools/SimpleShapesModel" dslVersion="1.0.0.0" Id="9d9e751d-dd5b-4cef-af28-45137c135265" name="DiagramaValorDiaria" linkedPackageId="d8bb7293-740a-46b4-8aaa-75b369c54bed" xmlns="http://schemas.microsoft.com/VisualStudio/TeamArchitect/ActivityDesigner">
+  <ownedCommentsInternal>
+    <comment Id="f41a9b0e-51db-4edf-bcb0-8eea45a89c39">
+      <elementDefinition Id="f888a652-ffc6-40f8-8d70-b17c4e04510b" />
+      <body>
+Qtd_Dia: Quantidade de dias (Data Chegada - Data Saída - 1);  
+Hora_Fim: Hora de Chegada;
+Tempo: Tempo em horas (Hora Chegada - Hora Saída);
+Qtd_Diaria: Quantidade de diárias da solicitação.</body>
+    </comment>
+  </ownedCommentsInternal>
+  <profileInstances>
+    <packageHasProfileInstances Id="04c27780-eee7-4280-8385-534867634e2d">
+      <profileInstance Id="ab561a7d-e48a-41b4-907d-fe4d6006d982" name="StandardProfileL2">
+        <elementDefinition Id="e34d544e-0fea-4ed6-ac5e-1b74119ac791" />
+      </profileInstance>
+      <elementDefinition Id="0caec977-1f8c-4ba3-a7db-8cc9ad9cc73b" />
+    </packageHasProfileInstances>
+    <packageHasProfileInstances Id="0a5cad7e-5645-4884-8b71-3eb9c1c8d083">
+      <profileInstance Id="926bc23a-9d5b-43ce-a7aa-438a4165fabd" name="StandardProfileL3">
+        <elementDefinition Id="532ea607-fb19-44b8-8502-3351b05452be" />
+      </profileInstance>
+      <elementDefinition Id="29349502-908c-4fda-9054-c48619c59ed0" />
+    </packageHasProfileInstances>
+  </profileInstances>
+  <packagedElements>
+    <activityRootModelHasActivity>
+      <activity Id="a8f8d770-37ad-4a24-91dc-9f368e6b953b" name="DiagramaValorDiaria" isAbstract="false" isLeaf="false" isActiveClass="false" isReentrant="false" isReadOnly="false" isSingleExecution="false">
+        <elementDefinition Id="b915bb79-2572-4f72-8c6c-11bfee6457cd" />
+        <nodes>
+          <initialNode Id="9204ec31-6d4c-4162-bb3b-012bfcd0b870" name="Initial1" isLeaf="false">
+            <elementDefinition Id="c696df9f-9049-4de2-9e3b-91641ef4525e" />
+            <flowNodeTargets>
+              <controlFlow Id="8c298b6a-102d-4ded-a833-a830f6ef928f" isLeaf="false">
+                <decisionNodeMoniker Id="09dc2701-2e7b-4963-9d27-18c6bce26eb3" LastKnownName="Decision1" />
+                <elementDefinition Id="7fc01aa4-d2e2-400c-8931-1c3842b8f4bb" />
+              </controlFlow>
+            </flowNodeTargets>
+          </initialNode>
+          <decisionNode Id="09dc2701-2e7b-4963-9d27-18c6bce26eb3" name="Decision1" isLeaf="false">
+            <description>Qtd_Dia &gt; 0</description>
+            <elementDefinition Id="9dd5857e-0fb4-4b66-b1f0-3e1f3f3afa53" />
+            <flowNodeTargets>
+              <controlFlow Id="7fc92f24-ef74-4895-80d2-d5713fd81eaf" guard="Não" isLeaf="false">
+                <decisionNodeMoniker Id="a25c31f7-0370-44a3-afa7-dc7ea07602d4" LastKnownName="Decision2" />
+                <elementDefinition Id="105fbd2f-d775-4fe2-874e-5997bdc182a8" />
+              </controlFlow>
+              <controlFlow Id="b4c25f0d-7a1d-45f4-9271-674e333658b0" guard="Sim" isLeaf="false">
+                <opaqueActionMoniker Id="c03222f0-c200-49d9-a362-635045688f5f" LastKnownName="Qtd_Diaria = Qtd_Dia - 1" />
+                <elementDefinition Id="5cffb046-1dee-4df5-8041-be18a02ca02e" />
+              </controlFlow>
+            </flowNodeTargets>
+          </decisionNode>
+          <decisionNode Id="a25c31f7-0370-44a3-afa7-dc7ea07602d4" name="Decision2" isLeaf="false">
+            <elementDefinition Id="1146f1a9-09a7-41cd-9f39-04857b449a9c" />
+            <flowNodeTargets>
+              <controlFlow Id="7f95d30d-bec3-4be0-bd8d-eab0b8dd5a79" guard="Sim" isLeaf="false">
+                <opaqueActionMoniker Id="b9aec5d4-67d9-43b7-961e-826e7a3e1e43" LastKnownName="Qtd_Diaria = 1/2" />
+                <elementDefinition Id="ea3295ea-d443-4b2c-8591-2d7bbab8f403" />
+              </controlFlow>
+              <controlFlow Id="f45729f7-a54f-4327-b647-658e06250d34" guard="Não" isLeaf="false">
+                <activityFinalNodeMoniker Id="94e47dbf-b5e7-44c5-98d9-66debbd54518" LastKnownName="ActivityFinal1" />
+                <elementDefinition Id="97df82fd-54ff-4d7a-99dd-8be73bdb3dd9" />
+              </controlFlow>
+            </flowNodeTargets>
+          </decisionNode>
+          <objectNode Id="a43a97a9-9f72-40c7-aeec-45d69a46cd89" name="Qtd_Dia &gt; 0" isLeaf="false" ordering="Unordered" isControlType="false">
+            <elementDefinition Id="9271f396-b418-4647-9297-8fc1db0460a6" />
+            <upperBound>
+              <literalInteger Id="98f750d7-5618-4bd5-85e2-23e53f763de9" name="2147483647" value="2147483647">
+                <elementDefinition Id="c9a6146f-8524-4822-832d-5345018736ba" />
+              </literalInteger>
+            </upperBound>
+          </objectNode>
+          <opaqueAction Id="c03222f0-c200-49d9-a362-635045688f5f" name="Qtd_Diaria = Qtd_Dia - 1" isLeaf="false">
+            <elementDefinition Id="3313de40-8fd9-465e-a8bf-0618299406cb" />
+            <flowNodeTargets>
+              <controlFlow Id="772d2687-56a1-4057-a753-ba87968ca50a" isLeaf="false">
+                <decisionNodeMoniker Id="7fe0d220-0ed1-4ad9-93a3-a6dd165d7d7d" LastKnownName="Decision3" />
+                <elementDefinition Id="85d0277e-5c7e-4c69-aeb7-66e4e5b18efd" />
+              </controlFlow>
+            </flowNodeTargets>
+          </opaqueAction>
+          <decisionNode Id="7fe0d220-0ed1-4ad9-93a3-a6dd165d7d7d" name="Decision3" isLeaf="false">
+            <elementDefinition Id="d624238f-68f7-41bc-b585-331263a2cc8c" />
+            <flowNodeTargets>
+              <controlFlow Id="575c8e58-6cac-4918-bd99-462fc0dd099d" guard="Sim" isLeaf="false">
+                <opaqueActionMoniker Id="5010bd16-9777-414f-ab69-bb008e746bf6" LastKnownName="Qtd_Diaria = Qtd_Diaria + 1" />
+                <elementDefinition Id="a883d032-508e-4e9f-acd4-c8109d662149" />
+              </controlFlow>
+              <controlFlow Id="18e97123-9b3f-4bfd-8953-373b8460ee24" guard="Não" isLeaf="false">
+                <opaqueActionMoniker Id="c43086dd-6a84-4965-acf0-77c2af85c1f1" LastKnownName="Qtd_Diaria = Qtd_Diaria + 1/2" />
+                <elementDefinition Id="58982694-b3be-4dc0-bce8-2f25b32a9b9f" />
+              </controlFlow>
+            </flowNodeTargets>
+          </decisionNode>
+          <opaqueAction Id="c43086dd-6a84-4965-acf0-77c2af85c1f1" name="Qtd_Diaria = Qtd_Diaria + 1/2" isLeaf="false">
+            <elementDefinition Id="d3db83d4-175b-45e8-bb58-571750f62cdd" />
+            <flowNodeTargets>
+              <controlFlow Id="5b406331-0721-4380-b81c-35e558cf2d07" isLeaf="false">
+                <activityFinalNodeMoniker Id="94e47dbf-b5e7-44c5-98d9-66debbd54518" LastKnownName="ActivityFinal1" />
+                <elementDefinition Id="bad1bada-aa80-4b42-a31c-71ab5edb6c59" />
+              </controlFlow>
+            </flowNodeTargets>
+          </opaqueAction>
+          <opaqueAction Id="5010bd16-9777-414f-ab69-bb008e746bf6" name="Qtd_Diaria = Qtd_Diaria + 1" isLeaf="false">
+            <elementDefinition Id="2be21c57-9463-43c3-874f-2c047bd73209" />
+            <flowNodeTargets>
+              <controlFlow Id="70ecf4df-5ad2-4f4c-bc63-0c3908c1d64f" isLeaf="false">
+                <decisionNodeMoniker Id="477e1f76-b030-4bd2-8e5c-9cbab31b71cc" LastKnownName="Decision31" />
+                <elementDefinition Id="b5bac473-85f8-451a-a759-a5eab576b9ba" />
+              </controlFlow>
+            </flowNodeTargets>
+          </opaqueAction>
+          <objectNode Id="2acbed08-0b52-43f2-af46-1f59e15feaaf" name="Hora_Fim &gt;= 4h" isLeaf="false" ordering="Unordered" isControlType="false">
+            <elementDefinition Id="2727a219-f216-4022-8126-e3037491d2d4" />
+            <upperBound>
+              <literalInteger Id="15aeec7f-36aa-4873-99d2-64a244bd2108" name="2147483647" value="2147483647">
+                <elementDefinition Id="8fdd9070-aec9-49bc-92a5-dc7a91ee3291" />
+              </literalInteger>
+            </upperBound>
+          </objectNode>
+          <objectNode Id="040a01e1-210f-44a6-9c3a-20a1c791bbbb" name="Tempo &gt;= 6h" isLeaf="false" ordering="Unordered" isControlType="false">
+            <elementDefinition Id="5119c469-6ed7-4096-b2ec-6917c26a1688" />
+            <upperBound>
+              <literalInteger Id="bae0b18e-e7d8-4cc6-8b49-c836c685d6bb" name="2147483647" value="2147483647">
+                <elementDefinition Id="81e458b8-1df9-4cb3-a84b-925b642db21e" />
+              </literalInteger>
+            </upperBound>
+          </objectNode>
+          <activityFinalNode Id="94e47dbf-b5e7-44c5-98d9-66debbd54518" name="ActivityFinal1" isLeaf="false">
+            <elementDefinition Id="30af528e-55b8-48cc-9ad8-687ebfeeb848" />
+          </activityFinalNode>
+          <opaqueAction Id="b9aec5d4-67d9-43b7-961e-826e7a3e1e43" name="Qtd_Diaria = 1/2" isLeaf="false">
+            <elementDefinition Id="fe02655e-3b4f-483c-8a35-8ee1697b710a" />
+            <flowNodeTargets>
+              <controlFlow Id="5029b668-ef28-4296-a4d1-32cf55d675f8" isLeaf="false">
+                <activityFinalNodeMoniker Id="94e47dbf-b5e7-44c5-98d9-66debbd54518" LastKnownName="ActivityFinal1" />
+                <elementDefinition Id="77e8d86b-afee-4dfb-9109-247c8a3f257c" />
+              </controlFlow>
+            </flowNodeTargets>
+          </opaqueAction>
+          <decisionNode Id="477e1f76-b030-4bd2-8e5c-9cbab31b71cc" name="Decision31" isLeaf="false">
+            <elementDefinition Id="64ce895f-cd52-44aa-b262-6f39b0f68545" />
+            <flowNodeTargets>
+              <controlFlow Id="6b3a61bd-78e7-44f1-9fb3-c25d5fb9b4c1" guard="Sim" isLeaf="false">
+                <opaqueActionMoniker Id="7f54b8c0-41c8-45ca-9ec5-1349f9faaa32" LastKnownName="Qtd_Diaria = Qtd_Diaria + 1/2" />
+                <elementDefinition Id="f44b25e3-1dd9-46d5-8f8b-a9a7730bfb5e" />
+              </controlFlow>
+              <controlFlow Id="7339643c-2459-4a12-861d-b23ea036eda6" guard="Não" isLeaf="false">
+                <activityFinalNodeMoniker Id="94e47dbf-b5e7-44c5-98d9-66debbd54518" LastKnownName="ActivityFinal1" />
+                <elementDefinition Id="edee4227-bd44-4952-a8fc-fd7e6b16eb01" />
+              </controlFlow>
+            </flowNodeTargets>
+          </decisionNode>
+          <opaqueAction Id="7f54b8c0-41c8-45ca-9ec5-1349f9faaa32" name="Qtd_Diaria = Qtd_Diaria + 1/2" isLeaf="false">
+            <elementDefinition Id="0f039bf9-60f8-4dc1-8a4c-c6e37ee00f0a" />
+            <flowNodeTargets>
+              <controlFlow Id="a539baba-1b84-49c7-80fd-3972727aedaf" isLeaf="false">
+                <activityFinalNodeMoniker Id="94e47dbf-b5e7-44c5-98d9-66debbd54518" LastKnownName="ActivityFinal1" />
+                <elementDefinition Id="e03c05ea-d284-4642-958a-51c90a7cd247" />
+              </controlFlow>
+            </flowNodeTargets>
+          </opaqueAction>
+          <objectNode Id="ea475dc1-0926-403a-af7a-8669ba9105f8" name="Hora_Fim &gt;= 14h" isLeaf="false" ordering="Unordered" isControlType="false">
+            <elementDefinition Id="aba32ddb-9987-4d1b-9579-def152a7c39b" />
+            <upperBound>
+              <literalInteger Id="4b3c1dc9-25a6-49d2-8567-c357f2600729" name="2147483647" value="2147483647">
+                <elementDefinition Id="bd799bd9-8850-4ca8-accc-ba86ac47d5b7" />
+              </literalInteger>
+            </upperBound>
+          </objectNode>
+        </nodes>
+      </activity>
+    </activityRootModelHasActivity>
+  </packagedElements>
+  <package Id="d8bb7293-740a-46b4-8aaa-75b369c54bed" name="ModeloControleDiarias">
+    <elementDefinition Id="ae241b70-78a9-4a2e-93fb-2ebe3d396eff" />
+  </package>
+</activityRootModel>

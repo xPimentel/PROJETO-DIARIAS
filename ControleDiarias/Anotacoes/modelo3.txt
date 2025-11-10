@@ -1,0 +1,9 @@
+﻿ <div class="bs-callout bs-callout-warning" id="callout-less-compilation">
+            <h4>
+                Atenção!!!</h4>
+            <p>
+                Está sendo mostrado as frequências dos cinco últimos dias lançados.</p>
+            <p>
+                Caso deseje ver as frequências em um determinado período, favor usar a funcionalidade
+                de consulta.</p>
+        </div>

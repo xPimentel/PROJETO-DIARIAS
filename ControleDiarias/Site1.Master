@@ -1,0 +1,279 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site1.master.cs" Inherits="ControleDiarias.Site1" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <title>Controle de Diárias - SEDU</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <link href="App_Themes/layoutit/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="App_Themes/layoutit/css/bootstrap-responsive.min.css" rel="stylesheet" />
+    <link href="App_Themes/layoutit/css/style.css" rel="stylesheet" />
+    <link rel="shortcut icon" href="App_Themes/layoutit/img/favicon_Diaria.png" />
+    <!-- HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+    <script src="App_Themes/layoutit/js/html5shiv.js"></script>
+    <![endif]-->
+    <%--
+    <script type="text/javascript" src="./App_Themes/layoutit/js/jquery.min.js"></script>
+    <script type="text/javascript" src="../../App_Themes/layoutit/js/jquery.min.js"></script>
+    <script type="text/javascript" src="./App_Themes/layoutit/js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="../../App_Themes/layoutit/js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="./App_Themes/layoutit/js/scripts.js"></script>
+    <script type="text/javascript" src="../../App_Themes/layoutit/js/scripts.js"></script>
+    --%>
+    <%--Layout da pagina--%>
+    <style type="text/css">
+        html, body
+        {
+            height: 100%;
+        }
+        #wrap
+        {
+            min-height: 89%; /*100%;*/
+        }
+        #main
+        {
+            overflow: auto;
+            padding-bottom: 50px; /* this needs to be bigger than footer height*/
+        }
+        #header-wrapper
+        {
+            background-color: rgb(151, 178, 182); /* rgb(184, 192, 202); rgb(173, 216, 230);*/
+            color: rgb(255, 255, 255);
+            padding: 18px; /*margin-top: -18px;*/
+        }
+        .outercontainer
+        {
+            margin: 0px auto;
+            padding-bottom: 10px;
+        }
+        .padding10
+        {
+            padding-top: 10px;
+            font-size: 0px;
+            line-height: 0;
+        }
+        .clear
+        {
+            content: ".";
+            display: block;
+            clear: both;
+            height: 0px;
+            visibility: hidden;
+        }
+        .footer-wrapper
+        {
+            background-color: rgb(151, 178, 182); /* rgb(184, 192, 202);rgb(119, 136, 153);?*/
+            color: rgb(255, 255, 255);
+            box-shadow: 0px -5px 5px -5px rgba(0, 0, 0, 0.75);
+        }
+        
+        .LBL
+        {
+            color: Blue;
+            font-size: 1em;
+            font-family: Verdana;
+            text-align: Left;
+            font-weight: bold;
+        }
+        
+        .modalPopup1
+        {
+            background-color: #ffffdd; /*#FEFEFE;*/
+            padding: 3px;
+            z-index: 1001;
+            border-left: 2px double black;
+            border-right: 2px double black;
+            border-top: 2px double black;
+            border-bottom: 2px double black;
+        }
+        
+        .modalPopup1_Background
+        {
+            background: Gray;
+            filter: Alpha(Opacity=60); /* para o IE */
+            -moz-opacity: 0.6; /* para o FireFox */
+            -opacity: 0.6; /* para o outros Navegadores */
+            -opacity: 0.7;
+            top: 0px !important;
+            left: 0px !important;
+            position: absolute !important;
+            z-index: 5 !important;
+        }
+        /*Added this line*/
+    </style>
+    <%--Tabsheet--%>
+    <style type="text/css">
+        .tabs
+        {
+            padding: 8px 10px 0;
+            background: #eee;
+            border: 2px solid #DDDDDD;
+            margin: 20px 0 0px;
+        }
+        .tabNormal
+        {
+            float: left;
+            display: block;
+            padding: 10px;
+        }
+        .tabSelecionada
+        {
+            background: #fff;
+            border: 1px solid #DDDDDD;
+            -moz-border-radius-topright: 10px;
+            -moz-border-radius-topleft: 10px;
+            border-radius: 10px 10px 0 0;
+            border-bottom: none;
+            margin-bottom: -1px;
+        }
+        .tabConteudo
+        {
+            padding: 1em;
+            background: #eee;
+        }
+        .style1
+        {
+            zoom: 1;
+            text-align: right;
+            padding: 0;
+        }
+        .alinharControl label
+        {
+            display: inline;
+            padding-left: 10px;
+            padding-right: 20px;
+        }
+    </style>
+</head>
+<body>
+    <form id="wrap" runat="server">
+    <!-- Header starts -->
+    <!-- <img alt="logo" src="/Imagens/BarraTopoES.png" /> -->
+    <!-- 
+    <div id="header-wrapper1" class="navbar navbar-default navbar-fixed-top">
+        <img alt="logo" src="/Imagens/BarraTopoES.png" />
+    </div>
+    -->
+    <div id="header-wrapper" class="navbar navbar-static-top">
+        <div class="navbar-inner">
+            <div class="outercontainer">
+                <div class="clear padding10">
+                </div>
+                <div class="row">
+                    <%--Logo--%>
+                    <div class="span4">
+                        <a href="/">
+                            <img alt="logo" src="/Imagens/Logo Diarias.png" /></a>
+                    </div>
+                    <div class="span3" style="position: relative; width: auto; float: right;">
+                        <asp:Label ID="lblLoginUsuario" runat="server" CssClass="bold" Style="color: rgb(128, 128, 128)"
+                            Text="Bem-vindo, "></asp:Label>
+                        <asp:Label ID="lblNomeUsuario" runat="server" CssClass="bold" Style="color: rgb(128, 128, 128)"
+                            Text="Usuário"></asp:Label>
+                    </div>
+                    <%--<div class="span9">
+                        <asp:SiteMapDataSource runat="server" ID="SMDS" ShowStartingNode="False" SiteMapProvider="Convidado" />
+                        <div class="style1">
+                            <!-- .btn-navbar is used as the toggle for collapsed
+                                navbar content -->
+                            <a data-target=".unique" data-toggle="collapse" class="btn
+                                btn-navbar collapsed"><span class="icon-bar"></span><span class="icon-bar"></span>
+                                <span class="icon-bar"></span></a>
+                            <!-- Everything you want hidden at 940px or less,
+                                place within here -->
+                            <div class="nav-collapse collapse navbar-responsive-collapse
+                                unique">
+                                <asp:Menu ID="NavigationMenu" runat="server" DataSourceID="SMDS" EnableViewState="false"
+                                    IncludeStyleBlock="false" Orientation="Horizontal" CssClass="nav" StaticMenuStyle-CssClass="nav"
+                                    StaticSelectedStyle-CssClass="active" DynamicMenuStyle-CssClass="dropdown-menu"
+                                    OnDataBound="NavigationMenu_DataBound">
+                                    <Items>
+                                    </Items>
+                                </asp:Menu>
+                                <asp:Label ID="lblLoginUsuario" runat="server" CssClass="bold" Style="color: rgb(128, 128, 128)"
+                                    Text="Olá, "></asp:Label>
+                                <asp:Label ID="lblNomeUsuario" runat="server" CssClass="bold" Style="color: rgb(128, 128, 128)"
+                                    Text="Usuário"></asp:Label>
+                            </div>
+                        </div>
+                    </div> --%>
+                </div>
+            </div>
+        </div>
+    </div>
+    <%--Menu--%>
+    <div class="row">
+        <div class="navbar navbar-static-top">
+            <div class="navbar-inner">
+                <div class="outercontainer">
+                    <%-- <div class="clear padding10">
+                    </div> --%>
+                    <div class="span9">
+                        <div class="container-fluid">
+                            <a data-target=".unique" data-toggle="collapse" class="btn btn-navbar collapsed"><span
+                                class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+                            </a>
+                            <div class="nav-collapse collapse navbar-responsive-collapse unique">
+                                <asp:Menu ID="NavigationMenu" runat="server" DataSourceID="SMDS" EnableViewState="false"
+                                    IncludeStyleBlock="false" Orientation="Horizontal" CssClass="nav" StaticMenuStyle-CssClass="nav"
+                                    StaticSelectedStyle-CssClass="active" DynamicMenuStyle-CssClass="dropdown-menu"
+                                    OnDataBound="NavigationMenu_DataBound" Font-Bold="True" MaximumDynamicDisplayLevels="3">
+                                    <Items>
+                                    </Items>
+                                    <DynamicMenuStyle CssClass="dropdown-menu"></DynamicMenuStyle>
+                                    <StaticMenuStyle CssClass="nav"></StaticMenuStyle>
+                                    <StaticSelectedStyle CssClass="active"></StaticSelectedStyle>
+                                </asp:Menu>
+                                <%--<asp:SiteMapPath ID="SiteMapPath1" runat="server" ShowToolTips="true" SiteMapProvider="Administrador"
+                                    ParentLevelsDisplayed="1">
+                                </asp:SiteMapPath>--%>
+                                <asp:SiteMapDataSource runat="server" ID="SMDS" ShowStartingNode="False" SiteMapProvider="Convidado" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Header ends -->
+    <%--Conteudo--%>
+    <div id="main" class="container clear-top">
+        <%--Conteudo--%>
+        <div class="row-fluid">
+            <div class="span12">
+                <%--Mensagem de retorno:--%>
+                <asp:Panel ID="pnlMensagem" runat="server" CssClass="alert" Visible="False">
+                    <button type="button" class="close" data-dismiss="alert">
+                        &times;</button>
+                    <asp:Label ID="lblMensagem" runat="server">Mensagem</asp:Label>
+                </asp:Panel>
+                <%--Conteudo--%>
+                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                </asp:ContentPlaceHolder>
+            </div>
+        </div>
+    </div>
+    </form>
+    <%--Rodape--%>
+    <div class="footer-wrapper">
+        <div class="outercontainer">
+            <div class="clear padding10">
+            </div>
+            <div class="container">
+                <div class="row-fluid">
+                    <div class="span7">
+                        Av. César Hilal, 1111 - Santa Lúcia - CEP: 29056-085 - Vitória - Es - Tel. (27)
+                        3636-7600
+                    </div>
+                    <div class="span5">
+                        <span>© 2012 - 2023 GTI / SEDU, Todos os direitos reservados.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

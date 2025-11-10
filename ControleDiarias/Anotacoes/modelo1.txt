@@ -1,0 +1,29 @@
+﻿<div class="row-fluid">
+            <div class="span2">
+            </div>
+            <div class="widget span8">
+                <div class="widget-header">
+                    <div class="title">
+                        <asp:Label ID="txtCabecalho" runat="server" Text="Filtrar" Style="font-weight: 700;
+                            color: #333300"></asp:Label>
+                    </div>
+                </div>
+                <div class="widget-body form-horizontal">
+                    <asp:UpdatePanel ID="UpdatePanel1" runat="server">
+                        <ContentTemplate>
+                            <uc1:CombosBusca ID="CombosBusca" runat="server" />
+                        </ContentTemplate>
+                    </asp:UpdatePanel>
+                </div>
+                <br />
+                <div class="container-fluid">
+                    <div class="row-fluid" style="vertical-align: middle">
+                        <asp:Button ID="btnBuscar" runat="server" Text="Localizar" CssClass="btn btn-primary pull-right"
+                            OnClick="btnPesquisar_Click" />
+                    </div>
+                </div>
+                <br />
+            </div>
+            <div class="span2">
+            </div>
+        </div>

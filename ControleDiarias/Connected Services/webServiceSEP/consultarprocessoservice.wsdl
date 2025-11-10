@@ -1,0 +1,1318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tns="http://tempuri.org/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="ConsultarProcessoPorId">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="idProcesso" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ConsultarProcessoPorIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Processo" nillable="true" type="tns:Processo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="Processo">
+        <s:complexContent mixed="true">
+          <s:extension base="tns:Documento">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="InformacoesComplementares" type="tns:ArrayOfInformacaoComplementarInfo" />
+              <s:element minOccurs="1" maxOccurs="1" name="Numero" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="Digito" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="NumeroCompleto" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="Resumo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="IdentificacoesDiversas1" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="IdentificacoesDiversas2" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DataAutuacao" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="QtdVolumes" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdUltimoAndamento" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdUsuarioAutenticacao" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="NomeUsuarioAutenticacao" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Assunto" type="tns:Assunto_Resumo" />
+              <s:element minOccurs="0" maxOccurs="1" name="Municipio" type="tns:MunicipioInfo" />
+              <s:element minOccurs="0" maxOccurs="1" name="Atividade" type="tns:AtividadeInfo" />
+              <s:element minOccurs="0" maxOccurs="1" name="Interessados" type="tns:ArrayOfInteressado" />
+              <s:element minOccurs="0" maxOccurs="1" name="OrgaoAutuacao" type="tns:OrgaoInfo" />
+              <s:element minOccurs="0" maxOccurs="1" name="LocalAutuacao" type="tns:Local" />
+              <s:element minOccurs="0" maxOccurs="1" name="Pendencias" type="tns:ArrayOfPendencia_Processo" />
+              <s:element minOccurs="0" maxOccurs="1" name="Sinalizacoes" type="tns:ArrayOfSinalizacao_Processo" />
+              <s:element minOccurs="0" maxOccurs="1" name="InteressadosConcatenadosViaBanco" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="LocalizacaoAtual" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="NomeUsuarioDestino" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="AssuntoComResumo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DcrAssunto" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DataDespacho" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DataFimFaseCorrente" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DataFimFaseIntermediaria" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Prazos" type="tns:PrazosProcessoInfo" />
+              <s:element minOccurs="0" maxOccurs="1" name="NumeroEDocs" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Justificativa" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="JuncaoDocumental" type="tns:JuncaoDocumentalInfo" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Documento" mixed="true">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DefaultInfo">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Situacao" type="tns:Situacao" />
+              <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="ItemPlanoClassificacao" type="tns:Item_Plano_Classificacao_Resumo" />
+              <s:element minOccurs="0" maxOccurs="1" name="ItemPlanoClassificacaoCompleto" type="tns:Item_Plano_Classificacao" />
+              <s:element minOccurs="0" maxOccurs="1" name="UsuarioInclusao" type="tns:Usuario" />
+              <s:element minOccurs="0" maxOccurs="1" name="UsuarioAlteracao" type="tns:Usuario" />
+              <s:element minOccurs="0" maxOccurs="1" name="DataInclusao" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DataUltimaAlteracao" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="TipoDocumento" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="InicioVigencia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="FimVigencia" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="PrimeiroAndamento" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="UltimoAndamento" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="DataUltimoAndamento" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="PrazoGuarda" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="LocalArquivamento" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DataDescarte" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="DocumentoAnexo" type="s:boolean" />
+              <s:element minOccurs="0" maxOccurs="1" name="MotivoDesativacao" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="NomeTipoDocumento" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="DefaultInfo" />
+      <s:complexType name="JuncaoDocumentalInfo" mixed="true">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DefaultInfo">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="IdDocumento1" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="TipoJuncao" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdDocumento2" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="NumProcesso" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="InicioJuncao" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdUsuarioJuncao" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="ObservacaoJuncao" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="FimJuncao" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdUsuarioFimJuncao" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="NomeTipoJuncao" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Sinalizacao_Processo">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DefaultInfo">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="NomeSinalizacao" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdSinalizacaoProcesso" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="InicioVigencia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="FimVigencia" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdProcesso" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdSinalizacao" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdUsuarioInicioSinalizacao" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdUsuarioFimSinalizacao" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="NomeUsuarioInicioSinalizacao" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="NomeUsuarioFimSinalizacao" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Pendencia_Processo">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DefaultInfo">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="IdPendenciaProcesso" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdPendencia" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdProcesso" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="NomePendencia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="FimVigencia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="InicioVigencia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Responsavel" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ObsInicioPendencia" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdUsuarioInicioPendencia" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="NomeUsuarioInicioPendencia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ObsFimPendencia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="NomeUsuarioFimPendencia" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdUsuarioFimPendencia" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="Visibilidade" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="Excluido" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ContatoParteInfo">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DefaultInfo">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdParte" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="Logradouro" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Complemento" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Numero" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Bairro" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="Cep" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="Email" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="HomePage" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="DddCelular1" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="Celular1" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="DddCelular2" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="Celular2" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="DddTelefone1" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="Telefone1" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="RamalTelefone1" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="DddTelefone2" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="Telefone2" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="RamalTelefone2" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="DddTelefone3" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="Telefone3" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="RamalTelefone3" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="DddFax" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="NumeroFax" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="CaixaPostal" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdMunicipio" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="Municipio" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="MunicipioUf" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="InicioVigencia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="FimVigencia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ObsFimVigencia" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Parte">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DefaultInfo">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdTipoParte" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdTipoRelacao" type="s:int" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="OrgaoInfo">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Parte">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="RazaoSocial" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="NomeFantasia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Sigla" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Cnpj" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdAtividade" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="NomeAtividade" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdNaturezaJuridica" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="NomeNaturezaJuridica" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="InicioVigencia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="FimVigencia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ObsFimVigencia" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="Ativo" type="s:boolean" />
+              <s:element minOccurs="0" maxOccurs="1" name="Titular" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="Poder" nillable="true" type="tns:PoderEstado" />
+              <s:element minOccurs="1" maxOccurs="1" name="Esfera" nillable="true" type="tns:EsferaOrgao" />
+              <s:element minOccurs="1" maxOccurs="1" name="AceitaBoletimEletronico" type="s:boolean" />
+              <s:element minOccurs="0" maxOccurs="1" name="Email" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="Total" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="ContatoParte" type="tns:ContatoParteInfo" />
+              <s:element minOccurs="1" maxOccurs="1" name="AceitaInteressadoSemIdentificacao" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="InicioBloqueioAutuacao" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:simpleType name="PoderEstado">
+        <s:restriction base="s:string">
+          <s:enumeration value="Desconhecido" />
+          <s:enumeration value="Executivo" />
+          <s:enumeration value="Legislativo" />
+          <s:enumeration value="Judiciario" />
+          <s:enumeration value="Outro" />
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="EsferaOrgao">
+        <s:restriction base="s:string">
+          <s:enumeration value="Desconhecida" />
+          <s:enumeration value="Federal" />
+          <s:enumeration value="Estadual" />
+          <s:enumeration value="Municipal" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="AtividadeInfo">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DefaultInfo">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="Secao" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Divisao" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Grupo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Classe" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Subclasse" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Denominacao" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="InicioVigencia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="FimVigencia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ObsFimVigencia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Pai" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="Ativo" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="Total" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="TotalDescendentes" type="s:int" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="MunicipioInfo">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DefaultInfo">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="CodigoIBGE" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="Nome" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Uf" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="InicioVigencia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="FimVigencia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ObsFimVigencia" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="Ativo" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="Total" type="s:int" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="InformacaoComplementarInfo">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DefaultInfo">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="IdCampoComplementar" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="Valor" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Nome" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdDocumento" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="InicioVigencia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="FimVigencia" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Usuario_Perfil_Acesso">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DefaultInfo">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="IdUsuario" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdPerfilAcesso" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="NomePerfilAcesso" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdOrgao" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="Usuario" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Login" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="InicioVigencia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="FimVigencia" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Contato">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DefaultInfo">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="Logradouro" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Complemento" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Numero" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Bairro" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="Cep" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="Email" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="DddCelular1" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="Celular1" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="DddCelular2" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="Celular2" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="DddTelefone1" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="Telefone1" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="RamalTelefone1" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="DddTelefone2" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="Telefone2" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="RamalTelefone2" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="DddTelefone3" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="Telefone3" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="RamalTelefone3" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdMunicipio" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="Municipio" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="MunicipioUf" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="InicioVigencia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="FimVigencia" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Usuario">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DefaultInfo">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="Nome" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Login" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="QuantidadeTentativasAcesso" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="DataBloqueio" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="InicioVigencia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="FimVigencia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Cpf" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="TipoUsuario" type="tns:Tipo_Usuario" />
+              <s:element minOccurs="1" maxOccurs="1" name="VisibilidadeGeral" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="Contato" type="tns:Contato" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdOrgao" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdLocal" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="SiglaOrgao" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="SiglaLocal" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="NomeOrgao" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="NomeLocal" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="IpLogin" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="SessionId" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="PerfisAcesso" type="tns:ArrayOfUsuario_Perfil_Acesso" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdPerfilVisibilidade" type="s:int" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Tipo_Usuario">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Nome" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfUsuario_Perfil_Acesso">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Usuario_Perfil_Acesso" nillable="true" type="tns:Usuario_Perfil_Acesso" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Prazo_Guarda_Resumo">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DefaultInfo">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="Nome" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Item_Plano_Classificacao">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DefaultInfo">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="PlanoClassificacao" type="tns:Plano_Classificacao_Resumo" />
+              <s:element minOccurs="0" maxOccurs="1" name="Codigo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Assunto" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Descricao" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Observacao" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="PrazoGuardaFaseCorrenteAnos" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="PrazoGuardaFaseCorrenteMeses" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="PrazoGuardaFaseCorrenteTipoObservacao" type="tns:Prazo_Guarda_Resumo" />
+              <s:element minOccurs="1" maxOccurs="1" name="PrazoGuardaFaseIntermediariaAnos" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="PrazoGuardaFaseIntermediariaMeses" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="PrazoGuardaFaseIntermediariaTipoObservacao" type="tns:Prazo_Guarda_Resumo" />
+              <s:element minOccurs="0" maxOccurs="1" name="DestinacaoFinal" type="tns:Destinacao_Resumo" />
+              <s:element minOccurs="0" maxOccurs="1" name="ObservacaoDestinacaoFinal" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="InicioVigencia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="FimVigencia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Pai" type="tns:Item_Plano_Classificacao_Resumo" />
+              <s:element minOccurs="1" maxOccurs="1" name="TotalDeCamposComplementares" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="JobIdClassificacaoSugerida" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Plano_Classificacao_Resumo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Nome" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdOrgao" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Destinacao_Resumo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Nome" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Item_Plano_Classificacao_Resumo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Codigo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Assunto" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AssuntoCompleto" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PlanoClassificacao" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SiglaOrgao" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Situacao">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DefaultInfo">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="Nome" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="InicioVigencia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="FimVigencia" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfInformacaoComplementarInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="InformacaoComplementarInfo" nillable="true" type="tns:InformacaoComplementarInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Assunto_Resumo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Nome" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemPlanoClassificacaoEquivalente" type="tns:Item_Plano_Classificacao" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfInteressado">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Interessado" nillable="true" type="tns:Interessado" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Interessado" abstract="true">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="RecebeSms" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RecebeEmail" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="InicioVigencia" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FimVigencia" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TipoPessoa" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Denominacao" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Contato" type="tns:Contato" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Interessado_Outro_Orgao_Publico">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Interessado">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="IdOrgao" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="SiglaOrgao" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Interessado_Orgao_Poder_Executivo">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Interessado">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="IdOrgao" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdLocal" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="SiglaOrgao" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="SiglaLocal" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Interessado_Pessoa_Juridica">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Interessado">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Cnpj" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="CNPJ" nillable="true" type="s:long" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Interessado_Pessoa_Fisica">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Interessado">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Cpf" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Interessado_Sem_Identificacao">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Interessado">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="MotivoNaoIdentificacao" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Local">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IdOrgao" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdLocal" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Sigla" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Nome" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SiglaOrgao" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DataRecebimento" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LocalArquivamento" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="PrazoFaseCorrenteAnos" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="PrazoFaseIntermediariaAnos" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="PrazoGuardaCorrente" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PrazoGuardaIntermediario" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DestinacaoFinal" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Conclusao" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfPendencia_Processo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Pendencia_Processo" nillable="true" type="tns:Pendencia_Processo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfSinalizacao_Processo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Sinalizacao_Processo" nillable="true" type="tns:Sinalizacao_Processo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="PrazosProcessoInfo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ProcessoDeterminante" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="FaseCorrenteAnos" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="FaseCorrenteMeses" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="FaseCorrenteObs" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="FaseCorrenteDtInicio" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="FaseCorrenteDtFinal" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="FaseIntermediariaAnos" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="FaseIntermediariaMeses" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="FaseIntermediariaObs" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="FaseIntermediariaDtInicio" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="FaseIntermediariaDtFinal" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DestinacaoFinalId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="DestinacaoFinalObs" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FaseAtual" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ConsultarProcessoPorNumero">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="numeroProcesso" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ConsultarProcessoPorNumeroResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Processo" nillable="true" type="tns:Processo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ConsultarProcessoSimplesPorNumero">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="numeroProcesso" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ConsultarProcessoSimplesPorNumeroResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ProcessoHistorico" nillable="true" type="tns:ProcessoHistorico" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ProcessoHistorico">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="NumeroProcesso" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Interessado" type="tns:ArrayOfString" />
+          <s:element minOccurs="0" maxOccurs="1" name="Assunto" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemPlanoClassificacao" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Resumo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Municipio" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Atividade" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdentificacoesDiversas" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProcessoAnexado" type="tns:ArrayOfString" />
+          <s:element minOccurs="0" maxOccurs="1" name="Andamento" type="tns:ArrayOfProcessoLocalizacao" />
+          <s:element minOccurs="0" maxOccurs="1" name="Conclusao" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Situacao" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PendenciasSimplificadas" type="tns:ArrayOfPendencia_Processo_Simplificada" />
+          <s:element minOccurs="0" maxOccurs="1" name="SinalizacoesSimplificadas" type="tns:ArrayOfSinalizacao_Simplificada" />
+          <s:element minOccurs="0" maxOccurs="1" name="NumeroEDocs" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfProcessoLocalizacao">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ProcessoLocalizacao" nillable="true" type="tns:ProcessoLocalizacao" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ProcessoLocalizacao">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Data" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Orgao" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Local" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Situacao" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfPendencia_Processo_Simplificada">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Pendencia_Processo_Simplificada" nillable="true" type="tns:Pendencia_Processo_Simplificada" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Pendencia_Processo_Simplificada">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DefaultInfo">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="NomePendencia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="InicioVigencia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ObsInicioPendencia" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DescricaoResponsavel" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfSinalizacao_Simplificada">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Sinalizacao_Simplificada" nillable="true" type="tns:Sinalizacao_Simplificada" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Sinalizacao_Simplificada">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DefaultInfo">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Nome" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="ConsultarProcessoSimplesPorString">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="numeroProcesso" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ConsultarProcessoSimplesPorStringResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ProcessoHistorico" nillable="true" type="tns:ProcessoHistorico" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ConsultarProcessoSefazPorNumero">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="numeroProcesso" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ConsultarProcessoSefazPorNumeroResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ProcessoSefaz" nillable="true" type="tns:ProcessoSefaz" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ProcessoSefaz">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="NumeroProcesso" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Interessado" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Assunto" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DataAutuacao" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Situacao" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DataUltAndamento" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="OrgaoUltAndamento" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LocalUltAndamento" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Responsavel" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Telefone" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Ramal" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProcessoAnexado" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdentificacaoDiversas1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdentificacaoDiversas2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Resumo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="InscricaoEstadual" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CNPJ" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CPF" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Conclusao" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ConsultarProcessoPorParametro">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="indiceLinhaInicial" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="totalLinhas" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="parametroParaBusca" type="tns:ProcessoParametrosParaBuscaInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ProcessoParametrosParaBuscaInfo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Numero" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Digito" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ResumoSolicitacao" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TipoPesquisa" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdentificacoesDiversas1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdentificacoesDiversas2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DataAutuacaoInicial" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DataAutuacaoFinal" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdAssunto" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdMunicipio" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Cnaecodigo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdOrgaoAutuacao" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdLocalAutuacao" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Ativo" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdSituacao" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdPendencia" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdItemPlano" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="CpfInteressado" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CnpjInteressado" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdProcesso" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeInteressado" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="TipoDePesquisa" type="tns:tipoDePesquisa" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdSinalizacao" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValorCampoComplementar" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdCampoComplementar" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdOrgaoUltimoAndamento" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdTipoRelacao" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdLocalUltimoAndamento" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="DataUltimoAndamentoInicial" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DataUltimoAndamentoFinal" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SiglaOrgaoAutuacao" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SiglaLocalAutuacao" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdOrgaoLocalizacaoAtual" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdUnidadeLocalizacaoAtual" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="TotalDeProcessos" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="NiveisDePesquisa" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ConsiderarVisibilidade" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdPerfilVisibilidade" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdDestinacao" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdBoletim" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="SiglaOrgaoAtual" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SiglaLocalAtual" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ListagemDeFinalizacao" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EDocs" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ExisteEDocs" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="DcrAssunto" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DcrMunicipio" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DcrOrgaoAutuacao" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DcrLocalAutuacao" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DcrSituacao" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DcrSinalizacao" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DcrPendencia" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DcrItemPlano" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DcrOrgaoUltimoAndamento" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DcrLocalUltimoAndamento" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdUsuarioDestino" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdUsuarioEnvio" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="tipoDePesquisa">
+        <s:restriction base="s:string">
+          <s:enumeration value="NomeCompleto" />
+          <s:enumeration value="TodasAsPalavras" />
+          <s:enumeration value="QualquerPalavra" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="ConsultarProcessoPorParametroResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ConsultarProcessoPorParametroResult" type="tns:ArrayOfProcesso" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfProcesso">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Processo" nillable="true" type="tns:Processo" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ConsultarProcessoPorIdenticacoesDiversas">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="indiceLinhaInicial" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="totalLinhas" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="IdentificacoesDiversas" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ConsultarProcessoPorIdenticacoesDiversasResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ConsultarProcessoPorIdenticacoesDiversasResult" type="tns:ArrayOfProcesso" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Processo" nillable="true" type="tns:Processo" />
+      <s:element name="ProcessoHistorico" nillable="true" type="tns:ProcessoHistorico" />
+      <s:element name="ProcessoSefaz" nillable="true" type="tns:ProcessoSefaz" />
+      <s:element name="ArrayOfProcesso" nillable="true" type="tns:ArrayOfProcesso" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="ConsultarProcessoPorIdSoapIn">
+    <wsdl:part name="parameters" element="tns:ConsultarProcessoPorId" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoPorIdSoapOut">
+    <wsdl:part name="parameters" element="tns:ConsultarProcessoPorIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoPorNumeroSoapIn">
+    <wsdl:part name="parameters" element="tns:ConsultarProcessoPorNumero" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoPorNumeroSoapOut">
+    <wsdl:part name="parameters" element="tns:ConsultarProcessoPorNumeroResponse" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoSimplesPorNumeroSoapIn">
+    <wsdl:part name="parameters" element="tns:ConsultarProcessoSimplesPorNumero" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoSimplesPorNumeroSoapOut">
+    <wsdl:part name="parameters" element="tns:ConsultarProcessoSimplesPorNumeroResponse" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoSimplesPorStringSoapIn">
+    <wsdl:part name="parameters" element="tns:ConsultarProcessoSimplesPorString" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoSimplesPorStringSoapOut">
+    <wsdl:part name="parameters" element="tns:ConsultarProcessoSimplesPorStringResponse" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoSefazPorNumeroSoapIn">
+    <wsdl:part name="parameters" element="tns:ConsultarProcessoSefazPorNumero" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoSefazPorNumeroSoapOut">
+    <wsdl:part name="parameters" element="tns:ConsultarProcessoSefazPorNumeroResponse" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoPorParametroSoapIn">
+    <wsdl:part name="parameters" element="tns:ConsultarProcessoPorParametro" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoPorParametroSoapOut">
+    <wsdl:part name="parameters" element="tns:ConsultarProcessoPorParametroResponse" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoPorIdenticacoesDiversasSoapIn">
+    <wsdl:part name="parameters" element="tns:ConsultarProcessoPorIdenticacoesDiversas" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoPorIdenticacoesDiversasSoapOut">
+    <wsdl:part name="parameters" element="tns:ConsultarProcessoPorIdenticacoesDiversasResponse" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoPorIdHttpGetIn">
+    <wsdl:part name="idProcesso" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoPorIdHttpGetOut">
+    <wsdl:part name="Body" element="tns:Processo" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoPorNumeroHttpGetIn">
+    <wsdl:part name="numeroProcesso" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoPorNumeroHttpGetOut">
+    <wsdl:part name="Body" element="tns:Processo" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoSimplesPorNumeroHttpGetIn">
+    <wsdl:part name="numeroProcesso" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoSimplesPorNumeroHttpGetOut">
+    <wsdl:part name="Body" element="tns:ProcessoHistorico" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoSimplesPorStringHttpGetIn">
+    <wsdl:part name="numeroProcesso" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoSimplesPorStringHttpGetOut">
+    <wsdl:part name="Body" element="tns:ProcessoHistorico" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoSefazPorNumeroHttpGetIn">
+    <wsdl:part name="numeroProcesso" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoSefazPorNumeroHttpGetOut">
+    <wsdl:part name="Body" element="tns:ProcessoSefaz" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoPorIdenticacoesDiversasHttpGetIn">
+    <wsdl:part name="indiceLinhaInicial" type="s:string" />
+    <wsdl:part name="totalLinhas" type="s:string" />
+    <wsdl:part name="IdentificacoesDiversas" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoPorIdenticacoesDiversasHttpGetOut">
+    <wsdl:part name="Body" element="tns:ArrayOfProcesso" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoPorIdHttpPostIn">
+    <wsdl:part name="idProcesso" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoPorIdHttpPostOut">
+    <wsdl:part name="Body" element="tns:Processo" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoPorNumeroHttpPostIn">
+    <wsdl:part name="numeroProcesso" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoPorNumeroHttpPostOut">
+    <wsdl:part name="Body" element="tns:Processo" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoSimplesPorNumeroHttpPostIn">
+    <wsdl:part name="numeroProcesso" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoSimplesPorNumeroHttpPostOut">
+    <wsdl:part name="Body" element="tns:ProcessoHistorico" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoSimplesPorStringHttpPostIn">
+    <wsdl:part name="numeroProcesso" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoSimplesPorStringHttpPostOut">
+    <wsdl:part name="Body" element="tns:ProcessoHistorico" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoSefazPorNumeroHttpPostIn">
+    <wsdl:part name="numeroProcesso" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoSefazPorNumeroHttpPostOut">
+    <wsdl:part name="Body" element="tns:ProcessoSefaz" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoPorIdenticacoesDiversasHttpPostIn">
+    <wsdl:part name="indiceLinhaInicial" type="s:string" />
+    <wsdl:part name="totalLinhas" type="s:string" />
+    <wsdl:part name="IdentificacoesDiversas" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarProcessoPorIdenticacoesDiversasHttpPostOut">
+    <wsdl:part name="Body" element="tns:ArrayOfProcesso" />
+  </wsdl:message>
+  <wsdl:portType name="ConsultarProcessoServiceSoap">
+    <wsdl:operation name="ConsultarProcessoPorId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Consulta um processo pelo seu id</wsdl:documentation>
+      <wsdl:input message="tns:ConsultarProcessoPorIdSoapIn" />
+      <wsdl:output message="tns:ConsultarProcessoPorIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoPorNumero">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Consulta um processo pelo numero do processo.</wsdl:documentation>
+      <wsdl:input message="tns:ConsultarProcessoPorNumeroSoapIn" />
+      <wsdl:output message="tns:ConsultarProcessoPorNumeroSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoSimplesPorNumero">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Consulta simples de um processo pelo numero do processo.</wsdl:documentation>
+      <wsdl:input message="tns:ConsultarProcessoSimplesPorNumeroSoapIn" />
+      <wsdl:output message="tns:ConsultarProcessoSimplesPorNumeroSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoSimplesPorString">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Consulta simples de um processo pelo numero do processo usando string.</wsdl:documentation>
+      <wsdl:input message="tns:ConsultarProcessoSimplesPorStringSoapIn" />
+      <wsdl:output message="tns:ConsultarProcessoSimplesPorStringSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoSefazPorNumero">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Consulta um processo da Sefaz pelo numero do processo.</wsdl:documentation>
+      <wsdl:input message="tns:ConsultarProcessoSefazPorNumeroSoapIn" />
+      <wsdl:output message="tns:ConsultarProcessoSefazPorNumeroSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoPorParametro">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Busca processos que atendam aos parametros passados.</wsdl:documentation>
+      <wsdl:input message="tns:ConsultarProcessoPorParametroSoapIn" />
+      <wsdl:output message="tns:ConsultarProcessoPorParametroSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoPorIdenticacoesDiversas">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Busca processos pelo campo Identificacoes Diversas.</wsdl:documentation>
+      <wsdl:input message="tns:ConsultarProcessoPorIdenticacoesDiversasSoapIn" />
+      <wsdl:output message="tns:ConsultarProcessoPorIdenticacoesDiversasSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="ConsultarProcessoServiceHttpGet">
+    <wsdl:operation name="ConsultarProcessoPorId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Consulta um processo pelo seu id</wsdl:documentation>
+      <wsdl:input message="tns:ConsultarProcessoPorIdHttpGetIn" />
+      <wsdl:output message="tns:ConsultarProcessoPorIdHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoPorNumero">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Consulta um processo pelo numero do processo.</wsdl:documentation>
+      <wsdl:input message="tns:ConsultarProcessoPorNumeroHttpGetIn" />
+      <wsdl:output message="tns:ConsultarProcessoPorNumeroHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoSimplesPorNumero">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Consulta simples de um processo pelo numero do processo.</wsdl:documentation>
+      <wsdl:input message="tns:ConsultarProcessoSimplesPorNumeroHttpGetIn" />
+      <wsdl:output message="tns:ConsultarProcessoSimplesPorNumeroHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoSimplesPorString">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Consulta simples de um processo pelo numero do processo usando string.</wsdl:documentation>
+      <wsdl:input message="tns:ConsultarProcessoSimplesPorStringHttpGetIn" />
+      <wsdl:output message="tns:ConsultarProcessoSimplesPorStringHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoSefazPorNumero">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Consulta um processo da Sefaz pelo numero do processo.</wsdl:documentation>
+      <wsdl:input message="tns:ConsultarProcessoSefazPorNumeroHttpGetIn" />
+      <wsdl:output message="tns:ConsultarProcessoSefazPorNumeroHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoPorIdenticacoesDiversas">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Busca processos pelo campo Identificacoes Diversas.</wsdl:documentation>
+      <wsdl:input message="tns:ConsultarProcessoPorIdenticacoesDiversasHttpGetIn" />
+      <wsdl:output message="tns:ConsultarProcessoPorIdenticacoesDiversasHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="ConsultarProcessoServiceHttpPost">
+    <wsdl:operation name="ConsultarProcessoPorId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Consulta um processo pelo seu id</wsdl:documentation>
+      <wsdl:input message="tns:ConsultarProcessoPorIdHttpPostIn" />
+      <wsdl:output message="tns:ConsultarProcessoPorIdHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoPorNumero">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Consulta um processo pelo numero do processo.</wsdl:documentation>
+      <wsdl:input message="tns:ConsultarProcessoPorNumeroHttpPostIn" />
+      <wsdl:output message="tns:ConsultarProcessoPorNumeroHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoSimplesPorNumero">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Consulta simples de um processo pelo numero do processo.</wsdl:documentation>
+      <wsdl:input message="tns:ConsultarProcessoSimplesPorNumeroHttpPostIn" />
+      <wsdl:output message="tns:ConsultarProcessoSimplesPorNumeroHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoSimplesPorString">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Consulta simples de um processo pelo numero do processo usando string.</wsdl:documentation>
+      <wsdl:input message="tns:ConsultarProcessoSimplesPorStringHttpPostIn" />
+      <wsdl:output message="tns:ConsultarProcessoSimplesPorStringHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoSefazPorNumero">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Consulta um processo da Sefaz pelo numero do processo.</wsdl:documentation>
+      <wsdl:input message="tns:ConsultarProcessoSefazPorNumeroHttpPostIn" />
+      <wsdl:output message="tns:ConsultarProcessoSefazPorNumeroHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoPorIdenticacoesDiversas">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Busca processos pelo campo Identificacoes Diversas.</wsdl:documentation>
+      <wsdl:input message="tns:ConsultarProcessoPorIdenticacoesDiversasHttpPostIn" />
+      <wsdl:output message="tns:ConsultarProcessoPorIdenticacoesDiversasHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="ConsultarProcessoServiceSoap" type="tns:ConsultarProcessoServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="ConsultarProcessoPorId">
+      <soap:operation soapAction="http://tempuri.org/ConsultarProcessoPorId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoPorNumero">
+      <soap:operation soapAction="http://tempuri.org/ConsultarProcessoPorNumero" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoSimplesPorNumero">
+      <soap:operation soapAction="http://tempuri.org/ConsultarProcessoSimplesPorNumero" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoSimplesPorString">
+      <soap:operation soapAction="http://tempuri.org/ConsultarProcessoSimplesPorString" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoSefazPorNumero">
+      <soap:operation soapAction="http://tempuri.org/ConsultarProcessoSefazPorNumero" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoPorParametro">
+      <soap:operation soapAction="http://tempuri.org/ConsultarProcessoPorParametro" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoPorIdenticacoesDiversas">
+      <soap:operation soapAction="http://tempuri.org/ConsultarProcessoPorIdenticacoesDiversas" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="ConsultarProcessoServiceSoap12" type="tns:ConsultarProcessoServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="ConsultarProcessoPorId">
+      <soap12:operation soapAction="http://tempuri.org/ConsultarProcessoPorId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoPorNumero">
+      <soap12:operation soapAction="http://tempuri.org/ConsultarProcessoPorNumero" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoSimplesPorNumero">
+      <soap12:operation soapAction="http://tempuri.org/ConsultarProcessoSimplesPorNumero" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoSimplesPorString">
+      <soap12:operation soapAction="http://tempuri.org/ConsultarProcessoSimplesPorString" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoSefazPorNumero">
+      <soap12:operation soapAction="http://tempuri.org/ConsultarProcessoSefazPorNumero" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoPorParametro">
+      <soap12:operation soapAction="http://tempuri.org/ConsultarProcessoPorParametro" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoPorIdenticacoesDiversas">
+      <soap12:operation soapAction="http://tempuri.org/ConsultarProcessoPorIdenticacoesDiversas" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="ConsultarProcessoServiceHttpGet" type="tns:ConsultarProcessoServiceHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="ConsultarProcessoPorId">
+      <http:operation location="/ConsultarProcessoPorId" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoPorNumero">
+      <http:operation location="/ConsultarProcessoPorNumero" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoSimplesPorNumero">
+      <http:operation location="/ConsultarProcessoSimplesPorNumero" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoSimplesPorString">
+      <http:operation location="/ConsultarProcessoSimplesPorString" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoSefazPorNumero">
+      <http:operation location="/ConsultarProcessoSefazPorNumero" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoPorIdenticacoesDiversas">
+      <http:operation location="/ConsultarProcessoPorIdenticacoesDiversas" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="ConsultarProcessoServiceHttpPost" type="tns:ConsultarProcessoServiceHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="ConsultarProcessoPorId">
+      <http:operation location="/ConsultarProcessoPorId" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoPorNumero">
+      <http:operation location="/ConsultarProcessoPorNumero" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoSimplesPorNumero">
+      <http:operation location="/ConsultarProcessoSimplesPorNumero" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoSimplesPorString">
+      <http:operation location="/ConsultarProcessoSimplesPorString" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoSefazPorNumero">
+      <http:operation location="/ConsultarProcessoSefazPorNumero" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarProcessoPorIdenticacoesDiversas">
+      <http:operation location="/ConsultarProcessoPorIdenticacoesDiversas" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ConsultarProcessoService">
+    <wsdl:port name="ConsultarProcessoServiceSoap" binding="tns:ConsultarProcessoServiceSoap">
+      <soap:address location="http://www.protocolo.es.gov.br/consultarprocessoservice.asmx" />
+    </wsdl:port>
+    <wsdl:port name="ConsultarProcessoServiceSoap12" binding="tns:ConsultarProcessoServiceSoap12">
+      <soap12:address location="http://www.protocolo.es.gov.br/consultarprocessoservice.asmx" />
+    </wsdl:port>
+    <wsdl:port name="ConsultarProcessoServiceHttpGet" binding="tns:ConsultarProcessoServiceHttpGet">
+      <http:address location="http://www.protocolo.es.gov.br/consultarprocessoservice.asmx" />
+    </wsdl:port>
+    <wsdl:port name="ConsultarProcessoServiceHttpPost" binding="tns:ConsultarProcessoServiceHttpPost">
+      <http:address location="http://www.protocolo.es.gov.br/consultarprocessoservice.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

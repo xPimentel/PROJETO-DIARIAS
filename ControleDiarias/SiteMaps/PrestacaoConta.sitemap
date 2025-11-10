@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<siteMap xmlns="http://schemas.microsoft.com/AspNet/SiteMap-File-1.0" >
+
+  <!--
+  Acessos:
+  0 = Sem Acesso
+  1 = Administrador
+  2 =	Pagamento
+  3 =	Prestação de Contas
+  4	= Consulta
+  5	= Solicitante
+  -->
+
+  <siteMapNode     url=""                                                           title=""                                  description="">
+    <siteMapNode   url="~/Default.aspx"                                             title="Início"                            description="Início"/>
+    <siteMapNode                                                                    title="Cadastro"                          description="Cadastro">
+      <siteMapNode url="~/View/Cadastro/CadastrarServidor.aspx"                     title="Servidor"                          description="Cadastrar Servidor"></siteMapNode>
+    </siteMapNode>
+    <siteMapNode                                                                    title="Controle"                          description="Controle">
+      <siteMapNode url="~/View/Controle/PrestacaoConta.aspx"                        title="Prestação de Contas"               description="Prestação de Contas"></siteMapNode>
+    </siteMapNode>
+    <siteMapNode                                                                    title="Solicitação"                       description="Solicitação">
+      <siteMapNode url="~/View/Solicitacao/SolicitacaoDeDiarias.aspx"               title="Solicitação de Diária"             description="Solicitar Diárias"></siteMapNode>
+    </siteMapNode>
+    <siteMapNode                                                                    title="Relatórios"                        description="Relatórios">
+      <siteMapNode url="~/View/Relatorio/RelatorioDeDiarias.aspx"                   title="Listagem de Diárias"               description="Listagem de Diárias"></siteMapNode>
+      <siteMapNode url="~/View/Relatorio/RelatorioDePrestacaoDeContaAprovacao.aspx" title="Prestação de Contas por Aprovação" description="Relatório de Prestação de Contas por Status"></siteMapNode>
+      <siteMapNode url="~/View/Relatorio/RelatorioDePrestacaoDeConta.aspx"          title="Prestação de Contas por Gerência"  description="Relatório de Prestação de Contas Agrupado por Gerência"></siteMapNode>
+      <siteMapNode url="~/View/Relatorio/RelatorioDePrestacaoDeContaEmAtraso.aspx"  title="Prestação de Contas em Atraso"     description="Relatório dos Servidores que Não Prestaram Conta nos Últimos 15 dias no Ano Atual"></siteMapNode>
+      <siteMapNode url="~/View/Relatorio/RelatorioDeSolicitacao.aspx"               title="Solicitações de Diárias"           description="Relatório de Solicitações de Diárias"></siteMapNode>
+      <siteMapNode url="~/View/Relatorio/RelatorioDeQtdDiariaProcesso.aspx"         title="Quantidade de Diárias/Processos"   description="Relatório com a Quantidade de Diárias/Processos com Status na situação Em Análise"></siteMapNode>
+      <siteMapNode url="~/View/Relatorio/RelatorioDeProcessoStatus.aspx"            title="Processos/Servidores por Status"   description="Relatório com a Processos/Servidores por Status"></siteMapNode>
+      <!--<siteMapNode url="~/View/Relatorio/ConsultaProcessoSepWeb.aspx"               title="Consulta Processo"                 description="SEP"></siteMapNode>-->
+    </siteMapNode>
+    <siteMapNode                                                                    title="Contato"                           description="Contato">
+      <siteMapNode url="~/View/Contato/Comunica.aspx"                               title="Email"                             description="Email"></siteMapNode>
+    </siteMapNode>
+    <!-- <siteMapNode url="~/FrmEmConstrucao.aspx" title="EmConstrução" description="EmConstrução"></siteMapNode> -->
+    <siteMapNode                                                                    title="Ajuda"                                 description="Ajuda">
+      <siteMapNode url="~/View/Ajuda/Manual.aspx"                                   title="Manual"                                 description="Manual"></siteMapNode>
+      <siteMapNode url="~/View/Ajuda/PerguntasFrequentes.aspx"                      title="Faq"                                 description="Faq"></siteMapNode>
+    </siteMapNode>
+    <siteMapNode   url="~/Logoff.aspx"                                              title="Sair"                              description="Sair" />
+  </siteMapNode>
+</siteMap>

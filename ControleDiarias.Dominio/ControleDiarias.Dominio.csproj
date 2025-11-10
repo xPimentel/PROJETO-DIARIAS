@@ -1,0 +1,246 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{13A94260-15A8-4329-807B-F34088C7B30F}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ControleDiarias.Dominio</RootNamespace>
+    <AssemblyName>ControleDiarias.Dominio</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+    <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <RunCodeAnalysis>true</RunCodeAnalysis>
+    <CodeAnalysisIgnoreGeneratedCode>false</CodeAnalysisIgnoreGeneratedCode>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ArquivoPagamento.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Cargo.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CentroCusto.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClassesAuxiliares.cs" />
+    <Compile Include="Diaria.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Diaria1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Faq.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="FixupCollection.cs" />
+    <Compile Include="Gerencia.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LogErro.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LogTransacao.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Noticias.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="NoticiaUsuario.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Pagamento.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PendenciaDiaria.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Rateio.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Servidor.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ServidorDiaria.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SolicitacaoDiaria.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="spDiariasAberto_Result.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_CalculaTotalDiarias_Result.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_CalculaTotalDiarias_Result1.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_ListaDiasMes_Result.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_PagamentoIdSolicitacaoDuplicado_Result.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_PagamentoSemSolicitacao_Result.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_WhoIsActive_Result.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Subsecretaria.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sysdiagrams.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TipoAcesso.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TipoBaixa.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TipoDeslocamento.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TipoDiaria.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TipoDiariaModificador.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TipoFaq.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TipoPendencia.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TipoPrestouConta.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TiposEnumeraveis.cs" />
+    <Compile Include="TipoUsuario.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Usuario.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ValorDiaria.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ValorDiariaFederal.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ValorDiariaModificador.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="vv_Relatorio_Gerencia.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="vv_Relatorio_Usuario.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="vwDiariasAberto.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="vw_Relatorio_CentroCusto_Detalhado.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="vw_Relatorio_Diaria.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="vw_Relatorio_Pagamento.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="vw_Relatorio_Prestacao_Conta.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="vw_Relatorio_Prestacao_Conta_Aprovacao.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="vw_Relatorio_Prestacao_Em_Atraso.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+    <Compile Include="vw_Relatorio_Solicitacao.cs">
+      <DependentUpon>Diaria.tt</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Diaria.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>Diaria1.cs</LastGenOutput>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Analyzer Include="..\packages\Microsoft.DependencyValidation.Analyzers.0.11.0\analyzers\dotnet\cs\Microsoft.DependencyValidation.Analyzers.resources.dll" />
+    <Analyzer Include="..\packages\Microsoft.DependencyValidation.Analyzers.0.11.0\analyzers\dotnet\Microsoft.DependencyValidation.Analyzers.dll" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

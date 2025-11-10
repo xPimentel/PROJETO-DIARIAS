@@ -1,0 +1,224 @@
+.clear {
+    clear: both;
+}
+
+.float-left {
+    float: left;
+}
+
+.float-right {
+    float: right;
+}
+
+.txt-left {
+    text-align: left !important;
+}
+
+.txt-right {
+    text-align: right !important;
+}
+
+.txt-center {
+    text-align: center !important;
+}
+
+.txt-justify {
+    text-align: justify;
+}
+
+strong {
+    font-weight: bold;
+}
+
+h1 {
+    font-size: 30px;
+    font-family: 'Fjord One', serif;
+    color: #9d2b2c;
+    font-weight: normal;
+    margin: 0;
+}
+
+h2 {
+    font-size: 18px;
+    font-family: 'Fjord One', serif;
+    color: #9d2b2c;
+    font-weight: normal;
+    margin: 0;
+}
+
+h4 {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+h3 {
+    font-size: 18px;
+    color: #385291;
+    font-family: 'Fjord One', serif;
+    font-weight: normal;
+}
+
+h5 {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.field-required {
+    font-weight: bold;
+    color: #FF0000;
+    text-decoration: none;
+    font-size: 8pt;
+}
+
+/*
+ * Callouts
+ *
+ * Not quite alerts, but custom and helpful notes for folks reading the docs.
+ * Requires a base and modifier class.
+ */
+
+/* Common styles for all types */
+.bs-callout {
+    margin: 20px 0;
+    padding: 15px 30px 15px 15px;
+    border-left: 5px solid #eee;
+}
+
+    .bs-callout h4 {
+        margin-top: 0;
+    }
+
+    .bs-callout p:last-child {
+        margin-bottom: 0;
+    }
+
+    .bs-callout code, .bs-callout .highlight {
+        background-color: #fff;
+    }
+
+/* Variations */
+.bs-callout-danger {
+    background-color: #fcf2f2;
+    border-color: #dFb5b4;
+}
+
+.bs-callout-warning {
+    background-color: #fefbed;
+    border-color: #f1e7bc;
+}
+
+.bs-callout-info {
+    background-color: #f0f7fd;
+    border-color: #d0e3f0;
+}
+
+/* Moldura */
+.miniBox {
+    font-size: xx-small;
+    font-weight: 700;
+    color: #CC3300;
+}
+
+.widget {
+    background: #fafafa;
+    border: 1px solid #cfcfcf;
+    clear: both;
+    margin-left: 0px;
+    margin-top: 0px;
+    margin-bottom: 30px;
+    -webkit-border-radius: 3px;
+    -moz-border-radius: 3px;
+    border-radius: 3px;
+}
+
+    .widget .widget-header {
+        background-color: #e8e8e8;
+        background-image: -webkit-gradient(linear, left top, left bottom, from(#fcfcfc), to(#e8e8e8));
+        background-image: -webkit-linear-gradient(top, #fcfcfc, #e8e8e8);
+        background-image: -moz-linear-gradient(top, #fcfcfc, #e8e8e8);
+        background-image: -ms-linear-gradient(top, #fcfcfc, #e8e8e8);
+        background-image: -o-linear-gradient(top, #fcfcfc, #e8e8e8);
+        background-image: linear-gradient(top, #fcfcfc, #e8e8e8);
+        -webkit-border-radius: 2px 2px 0 0;
+        -moz-border-radius: 2px 2px 0 0;
+        border-radius: 2px 2px 0 0;
+        border-bottom: 1px solid #cfcfcf;
+        height: 24px;
+        line-height: 24px;
+        padding: 10px;
+    }
+
+    .widget .widget-body {
+        padding: 10px;
+        border-bottom: 1px solid #b3b3b3;
+        -webkit-border-radius: 0 0 2px 2px;
+        -moz-border-radius: 0 0 2px 2px;
+        border-radius: 0 0 2px 2px;
+    }
+
+/* Tabela */
+.table .text-right {
+    text-align: right !important;
+}
+
+.table .text-left {
+    text-align: left !important;
+}
+
+.table .text-center {
+    text-align: center !important;
+}
+
+/* Diversos */
+.verticalMiddle {
+    vertical-align: middle;
+}
+
+.comboBoxAjax {
+    width: 82.90598290598291%;
+}
+
+.comboBoxAjax table, .comboBoxAjax td {
+    position: static !important;
+    top: 0 !important;
+    left: 0 !important;
+    /*display: block;
+    float: left;*/
+}
+
+.comboBoxAjax table, .comboBoxAjax tbody, .comboBoxAjax tr {
+    width: 180%;
+}
+
+.comboBoxAjax tr {
+    display: inline-table;
+}
+
+.comboBoxAjax td:nth-child(1){
+    
+    width: 90%;    
+
+}
+.comboBoxAjax td:nth-child(2) {
+    
+    width: 10%;
+}
+
+.comboBoxAjax input[type=text] {
+    width:100% !important;
+    /*position: static !important;
+    top: 0 !important;
+    left: 0 !important;*/
+}
+
+.comboBoxAjax button {
+    transform: translateX(50%);
+}
+
+.listaCentroCusto {
+    transform: translateY(150%);
+}
+
+.positionRelative {
+    position: relative;
+}

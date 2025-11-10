@@ -1,0 +1,313 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<modelStoreModel xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" xmlns:dm1="http://schemas.microsoft.com/dsltools/Kernel" xmlns:dm2="http://schemas.microsoft.com/dsltools/Component" xmlns:dm3="http://schemas.microsoft.com/dsltools/UseCase" xmlns:dm4="http://schemas.microsoft.com/dsltools/Activity" xmlns:dm5="http://schemas.microsoft.com/dsltools/Interaction" xmlns:dm6="http://schemas.microsoft.com/dsltools/UmlModelLibrary" xmlns:dm7="http://schemas.microsoft.com/dsltools/UmlDiagrams" xmlns:dm8="http://schemas.microsoft.com/dsltools/SimpleShapesModel" xmlns:dm9="http://schemas.microsoft.com/VisualStudio/TeamArchitect/ActivityDesigner"
+  dslVersion="1.0.0.0"
+  Id="ae241b70-78a9-4a2e-93fb-2ebe3d396eff"
+  name="ModeloControleDiarias" xmlns="http://schemas.microsoft.com/dsltools/ModelStore">
+  <ownedCommentsInternal>
+    <comment
+      Id="f888a652-ffc6-40f8-8d70-b17c4e04510b">
+      <body>
+Qtd_Dia: Quantidade de dias (Data Chegada - Data Saída - 1);  
+Hora_Fim: Hora de Chegada;
+Tempo: Tempo em horas (Hora Chegada - Hora Saída);
+Qtd_Diaria: Quantidade de diárias da solicitação.</body>
+    </comment>
+  </ownedCommentsInternal>
+  <profileInstances>
+    <packageHasProfileInstances
+      Id="0caec977-1f8c-4ba3-a7db-8cc9ad9cc73b">
+      <profileInstance
+        Id="e34d544e-0fea-4ed6-ac5e-1b74119ac791"
+        name="StandardProfileL2" />
+    </packageHasProfileInstances>
+    <packageHasProfileInstances
+      Id="29349502-908c-4fda-9054-c48619c59ed0">
+      <profileInstance
+        Id="532ea607-fb19-44b8-8502-3351b05452be"
+        name="StandardProfileL3" />
+    </packageHasProfileInstances>
+  </profileInstances>
+  <packagedElements>
+    <packageHasNamedElement>
+      <activity
+        Id="b915bb79-2572-4f72-8c6c-11bfee6457cd"
+        name="DiagramaValorDiaria"
+        isAbstract="false"
+        isLeaf="false"
+        isActiveClass="false"
+        isReentrant="false"
+        isReadOnly="false"
+        isSingleExecution="false">
+        <nodes>
+          <initialNode
+            Id="c696df9f-9049-4de2-9e3b-91641ef4525e"
+            name="Initial1"
+            isLeaf="false">
+            <flowNodeTargets>
+              <controlFlow
+                Id="7fc01aa4-d2e2-400c-8931-1c3842b8f4bb"
+                isLeaf="false">
+                <decisionNodeMoniker
+                  Id="9dd5857e-0fb4-4b66-b1f0-3e1f3f3afa53"
+                  LastKnownName="Decision1"
+                  LastKnownLocation="ModeloControleDiarias.uml" />
+              </controlFlow>
+            </flowNodeTargets>
+          </initialNode>
+          <decisionNode
+            Id="9dd5857e-0fb4-4b66-b1f0-3e1f3f3afa53"
+            name="Decision1"
+            isLeaf="false">
+            <description>Qtd_Dia &gt; 0</description>
+            <flowNodeTargets>
+              <controlFlow
+                Id="105fbd2f-d775-4fe2-874e-5997bdc182a8"
+                guard="Não"
+                isLeaf="false">
+                <decisionNodeMoniker
+                  Id="1146f1a9-09a7-41cd-9f39-04857b449a9c"
+                  LastKnownName="Decision2"
+                  LastKnownLocation="ModeloControleDiarias.uml" />
+              </controlFlow>
+              <controlFlow
+                Id="5cffb046-1dee-4df5-8041-be18a02ca02e"
+                guard="Sim"
+                isLeaf="false">
+                <opaqueActionMoniker
+                  Id="3313de40-8fd9-465e-a8bf-0618299406cb"
+                  LastKnownName="Qtd_Diaria = Qtd_Dia - 1"
+                  LastKnownLocation="ModeloControleDiarias.uml" />
+              </controlFlow>
+            </flowNodeTargets>
+          </decisionNode>
+          <decisionNode
+            Id="1146f1a9-09a7-41cd-9f39-04857b449a9c"
+            name="Decision2"
+            isLeaf="false">
+            <flowNodeTargets>
+              <controlFlow
+                Id="ea3295ea-d443-4b2c-8591-2d7bbab8f403"
+                guard="Sim"
+                isLeaf="false">
+                <opaqueActionMoniker
+                  Id="fe02655e-3b4f-483c-8a35-8ee1697b710a"
+                  LastKnownName="Qtd_Diaria = 1/2"
+                  LastKnownLocation="ModeloControleDiarias.uml" />
+              </controlFlow>
+              <controlFlow
+                Id="97df82fd-54ff-4d7a-99dd-8be73bdb3dd9"
+                guard="Não"
+                isLeaf="false">
+                <activityFinalNodeMoniker
+                  Id="30af528e-55b8-48cc-9ad8-687ebfeeb848"
+                  LastKnownName="ActivityFinal1"
+                  LastKnownLocation="ModeloControleDiarias.uml" />
+              </controlFlow>
+            </flowNodeTargets>
+          </decisionNode>
+          <objectNode
+            Id="9271f396-b418-4647-9297-8fc1db0460a6"
+            name="Qtd_Dia &gt; 0"
+            isLeaf="false"
+            ordering="Unordered"
+            isControlType="false">
+            <upperBound>
+              <literalInteger
+                Id="c9a6146f-8524-4822-832d-5345018736ba"
+                name="2147483647"
+                value="2147483647" />
+            </upperBound>
+          </objectNode>
+          <opaqueAction
+            Id="3313de40-8fd9-465e-a8bf-0618299406cb"
+            name="Qtd_Diaria = Qtd_Dia - 1"
+            isLeaf="false">
+            <flowNodeTargets>
+              <controlFlow
+                Id="85d0277e-5c7e-4c69-aeb7-66e4e5b18efd"
+                isLeaf="false">
+                <decisionNodeMoniker
+                  Id="d624238f-68f7-41bc-b585-331263a2cc8c"
+                  LastKnownName="Decision3"
+                  LastKnownLocation="ModeloControleDiarias.uml" />
+              </controlFlow>
+            </flowNodeTargets>
+          </opaqueAction>
+          <decisionNode
+            Id="d624238f-68f7-41bc-b585-331263a2cc8c"
+            name="Decision3"
+            isLeaf="false">
+            <flowNodeTargets>
+              <controlFlow
+                Id="a883d032-508e-4e9f-acd4-c8109d662149"
+                guard="Sim"
+                isLeaf="false">
+                <opaqueActionMoniker
+                  Id="2be21c57-9463-43c3-874f-2c047bd73209"
+                  LastKnownName="Qtd_Diaria = Qtd_Diaria + 1"
+                  LastKnownLocation="ModeloControleDiarias.uml" />
+              </controlFlow>
+              <controlFlow
+                Id="58982694-b3be-4dc0-bce8-2f25b32a9b9f"
+                guard="Não"
+                isLeaf="false">
+                <opaqueActionMoniker
+                  Id="d3db83d4-175b-45e8-bb58-571750f62cdd"
+                  LastKnownName="Qtd_Diaria = Qtd_Diaria + 1/2"
+                  LastKnownLocation="ModeloControleDiarias.uml" />
+              </controlFlow>
+            </flowNodeTargets>
+          </decisionNode>
+          <opaqueAction
+            Id="d3db83d4-175b-45e8-bb58-571750f62cdd"
+            name="Qtd_Diaria = Qtd_Diaria + 1/2"
+            isLeaf="false">
+            <flowNodeTargets>
+              <controlFlow
+                Id="bad1bada-aa80-4b42-a31c-71ab5edb6c59"
+                isLeaf="false">
+                <activityFinalNodeMoniker
+                  Id="30af528e-55b8-48cc-9ad8-687ebfeeb848"
+                  LastKnownName="ActivityFinal1"
+                  LastKnownLocation="ModeloControleDiarias.uml" />
+              </controlFlow>
+            </flowNodeTargets>
+          </opaqueAction>
+          <opaqueAction
+            Id="2be21c57-9463-43c3-874f-2c047bd73209"
+            name="Qtd_Diaria = Qtd_Diaria + 1"
+            isLeaf="false">
+            <flowNodeTargets>
+              <controlFlow
+                Id="b5bac473-85f8-451a-a759-a5eab576b9ba"
+                isLeaf="false">
+                <decisionNodeMoniker
+                  Id="64ce895f-cd52-44aa-b262-6f39b0f68545"
+                  LastKnownName="Decision31"
+                  LastKnownLocation="ModeloControleDiarias.uml" />
+              </controlFlow>
+            </flowNodeTargets>
+          </opaqueAction>
+          <objectNode
+            Id="2727a219-f216-4022-8126-e3037491d2d4"
+            name="Hora_Fim &gt;= 4h"
+            isLeaf="false"
+            ordering="Unordered"
+            isControlType="false">
+            <upperBound>
+              <literalInteger
+                Id="8fdd9070-aec9-49bc-92a5-dc7a91ee3291"
+                name="2147483647"
+                value="2147483647" />
+            </upperBound>
+          </objectNode>
+          <objectNode
+            Id="5119c469-6ed7-4096-b2ec-6917c26a1688"
+            name="Tempo &gt;= 6h"
+            isLeaf="false"
+            ordering="Unordered"
+            isControlType="false">
+            <upperBound>
+              <literalInteger
+                Id="81e458b8-1df9-4cb3-a84b-925b642db21e"
+                name="2147483647"
+                value="2147483647" />
+            </upperBound>
+          </objectNode>
+          <activityFinalNode
+            Id="30af528e-55b8-48cc-9ad8-687ebfeeb848"
+            name="ActivityFinal1"
+            isLeaf="false" />
+          <opaqueAction
+            Id="fe02655e-3b4f-483c-8a35-8ee1697b710a"
+            name="Qtd_Diaria = 1/2"
+            isLeaf="false">
+            <flowNodeTargets>
+              <controlFlow
+                Id="77e8d86b-afee-4dfb-9109-247c8a3f257c"
+                isLeaf="false">
+                <activityFinalNodeMoniker
+                  Id="30af528e-55b8-48cc-9ad8-687ebfeeb848"
+                  LastKnownName="ActivityFinal1"
+                  LastKnownLocation="ModeloControleDiarias.uml" />
+              </controlFlow>
+            </flowNodeTargets>
+          </opaqueAction>
+          <decisionNode
+            Id="64ce895f-cd52-44aa-b262-6f39b0f68545"
+            name="Decision31"
+            isLeaf="false">
+            <flowNodeTargets>
+              <controlFlow
+                Id="f44b25e3-1dd9-46d5-8f8b-a9a7730bfb5e"
+                guard="Sim"
+                isLeaf="false">
+                <opaqueActionMoniker
+                  Id="0f039bf9-60f8-4dc1-8a4c-c6e37ee00f0a"
+                  LastKnownName="Qtd_Diaria = Qtd_Diaria + 1/2"
+                  LastKnownLocation="ModeloControleDiarias.uml" />
+              </controlFlow>
+              <controlFlow
+                Id="edee4227-bd44-4952-a8fc-fd7e6b16eb01"
+                guard="Não"
+                isLeaf="false">
+                <activityFinalNodeMoniker
+                  Id="30af528e-55b8-48cc-9ad8-687ebfeeb848"
+                  LastKnownName="ActivityFinal1"
+                  LastKnownLocation="ModeloControleDiarias.uml" />
+              </controlFlow>
+            </flowNodeTargets>
+          </decisionNode>
+          <opaqueAction
+            Id="0f039bf9-60f8-4dc1-8a4c-c6e37ee00f0a"
+            name="Qtd_Diaria = Qtd_Diaria + 1/2"
+            isLeaf="false">
+            <flowNodeTargets>
+              <controlFlow
+                Id="e03c05ea-d284-4642-958a-51c90a7cd247"
+                isLeaf="false">
+                <activityFinalNodeMoniker
+                  Id="30af528e-55b8-48cc-9ad8-687ebfeeb848"
+                  LastKnownName="ActivityFinal1"
+                  LastKnownLocation="ModeloControleDiarias.uml" />
+              </controlFlow>
+            </flowNodeTargets>
+          </opaqueAction>
+          <objectNode
+            Id="aba32ddb-9987-4d1b-9579-def152a7c39b"
+            name="Hora_Fim &gt;= 14h"
+            isLeaf="false"
+            ordering="Unordered"
+            isControlType="false">
+            <upperBound>
+              <literalInteger
+                Id="bd799bd9-8850-4ca8-accc-ba86ac47d5b7"
+                name="2147483647"
+                value="2147483647" />
+            </upperBound>
+          </objectNode>
+        </nodes>
+      </activity>
+    </packageHasNamedElement>
+  </packagedElements>
+  <primitiveType
+    Id="220a3521-e091-4221-bae9-3ef9018e845c"
+    name="Integer"
+    isAbstract="false"
+    isLeaf="false" />
+  <primitiveType
+    Id="8943dc84-709e-4f62-b15a-a3273aa6f165"
+    name="Boolean"
+    isAbstract="false"
+    isLeaf="false" />
+  <primitiveType
+    Id="59259974-6d55-42c6-b7bd-763d77ac8ef9"
+    name="String"
+    isAbstract="false"
+    isLeaf="false" />
+  <primitiveType
+    Id="3ab42e7d-4969-445a-b209-471f5cb8209c"
+    name="UnlimitedNatural"
+    isAbstract="false"
+    isLeaf="false" />
+</modelStoreModel>

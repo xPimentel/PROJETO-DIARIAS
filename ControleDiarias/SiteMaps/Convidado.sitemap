@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<siteMap xmlns="http://schemas.microsoft.com/AspNet/SiteMap-File-1.0" >
+  <siteMapNode url="" title="Convidado"  description="">
+    <!--<siteMapNode url="javascript:window.close();" title="Sair" description=""></siteMapNode>-->
+  </siteMapNode>
+</siteMap>

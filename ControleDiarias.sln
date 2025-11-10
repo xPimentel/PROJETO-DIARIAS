@@ -1,0 +1,70 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34316.72
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ControleDiarias", "ControleDiarias\ControleDiarias.csproj", "{8D0F07BB-4976-4B14-AE85-3A24E2A02BD1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ControleDiarias.Infra", "ControleDiarias.Infra\ControleDiarias.Infra.csproj", "{A84C099C-2891-42FE-A554-7FFF69B08B27}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ControleDiarias.Aplicacao", "ControleDiarias.Aplicacao\ControleDiarias.Aplicacao.csproj", "{5F164378-DE3D-4C89-AF94-B630CC90966D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ControleDiarias.Dominio", "ControleDiarias.Dominio\ControleDiarias.Dominio.csproj", "{13A94260-15A8-4329-807B-F34088C7B30F}"
+EndProject
+Project("{F088123C-0E9E-452A-89E6-6BA2F21D5CAC}") = "ModelosControleDiarias", "ModeloControleDiarias\ModelosControleDiarias.modelproj", "{297937E0-3C3C-4F92-B973-CDB75DC7B9C8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8D0F07BB-4976-4B14-AE85-3A24E2A02BD1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8D0F07BB-4976-4B14-AE85-3A24E2A02BD1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8D0F07BB-4976-4B14-AE85-3A24E2A02BD1}.Debug|x86.ActiveCfg = Debug|x86
+		{8D0F07BB-4976-4B14-AE85-3A24E2A02BD1}.Debug|x86.Build.0 = Debug|x86
+		{8D0F07BB-4976-4B14-AE85-3A24E2A02BD1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8D0F07BB-4976-4B14-AE85-3A24E2A02BD1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8D0F07BB-4976-4B14-AE85-3A24E2A02BD1}.Release|x86.ActiveCfg = Release|x86
+		{8D0F07BB-4976-4B14-AE85-3A24E2A02BD1}.Release|x86.Build.0 = Release|x86
+		{A84C099C-2891-42FE-A554-7FFF69B08B27}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A84C099C-2891-42FE-A554-7FFF69B08B27}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A84C099C-2891-42FE-A554-7FFF69B08B27}.Debug|x86.ActiveCfg = Debug|x86
+		{A84C099C-2891-42FE-A554-7FFF69B08B27}.Debug|x86.Build.0 = Debug|x86
+		{A84C099C-2891-42FE-A554-7FFF69B08B27}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A84C099C-2891-42FE-A554-7FFF69B08B27}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A84C099C-2891-42FE-A554-7FFF69B08B27}.Release|x86.ActiveCfg = Release|x86
+		{A84C099C-2891-42FE-A554-7FFF69B08B27}.Release|x86.Build.0 = Release|x86
+		{5F164378-DE3D-4C89-AF94-B630CC90966D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5F164378-DE3D-4C89-AF94-B630CC90966D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5F164378-DE3D-4C89-AF94-B630CC90966D}.Debug|x86.ActiveCfg = Debug|x86
+		{5F164378-DE3D-4C89-AF94-B630CC90966D}.Debug|x86.Build.0 = Debug|x86
+		{5F164378-DE3D-4C89-AF94-B630CC90966D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5F164378-DE3D-4C89-AF94-B630CC90966D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5F164378-DE3D-4C89-AF94-B630CC90966D}.Release|x86.ActiveCfg = Release|x86
+		{5F164378-DE3D-4C89-AF94-B630CC90966D}.Release|x86.Build.0 = Release|x86
+		{13A94260-15A8-4329-807B-F34088C7B30F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{13A94260-15A8-4329-807B-F34088C7B30F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{13A94260-15A8-4329-807B-F34088C7B30F}.Debug|x86.ActiveCfg = Debug|x86
+		{13A94260-15A8-4329-807B-F34088C7B30F}.Debug|x86.Build.0 = Debug|x86
+		{13A94260-15A8-4329-807B-F34088C7B30F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{13A94260-15A8-4329-807B-F34088C7B30F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{13A94260-15A8-4329-807B-F34088C7B30F}.Release|x86.ActiveCfg = Release|x86
+		{13A94260-15A8-4329-807B-F34088C7B30F}.Release|x86.Build.0 = Release|x86
+		{297937E0-3C3C-4F92-B973-CDB75DC7B9C8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{297937E0-3C3C-4F92-B973-CDB75DC7B9C8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{297937E0-3C3C-4F92-B973-CDB75DC7B9C8}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{297937E0-3C3C-4F92-B973-CDB75DC7B9C8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{297937E0-3C3C-4F92-B973-CDB75DC7B9C8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{297937E0-3C3C-4F92-B973-CDB75DC7B9C8}.Release|x86.ActiveCfg = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(SubversionScc) = preSolution
+		Svn-Managed = True
+		Manager = AnkhSVN - Subversion Support for Visual Studio
+	EndGlobalSection
+EndGlobal

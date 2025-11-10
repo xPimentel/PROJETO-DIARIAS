@@ -1,0 +1,204 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<activityDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 12.375, 8.5" name="DiagramaValorDiaria">
+  <activityRootModelMoniker Id="9d9e751d-dd5b-4cef-af28-45137c135265" />
+  <nestedChildShapes>
+    <initialNodeShape Id="92858868-8511-4ca9-8260-bf2ec32826c3" absoluteBounds="5.125, 0.75, 0.125, 0.125" customColor="89, 89, 89">
+      <initialNodeMoniker Id="9204ec31-6d4c-4162-bb3b-012bfcd0b870" LastKnownName="Initial1" />
+    </initialNodeShape>
+    <decisionNodeShape Id="034039dd-8538-45c1-bf49-f46873a082af" absoluteBounds="5, 1.375, 0.375, 0.375" customColor="185, 212, 238">
+      <decisionNodeMoniker Id="09dc2701-2e7b-4963-9d27-18c6bce26eb3" LastKnownName="Decision1" />
+      <relativeChildShapes />
+    </decisionNodeShape>
+    <decisionNodeShape Id="f8141612-f349-4d86-ae17-15aedaca83e1" absoluteBounds="2, 2.125, 0.375, 0.375" customColor="185, 212, 238">
+      <decisionNodeMoniker Id="a25c31f7-0370-44a3-afa7-dc7ea07602d4" LastKnownName="Decision2" />
+      <relativeChildShapes />
+    </decisionNodeShape>
+    <controlFlowConnector edgePoints="[(5 : 1.5625); (2.20089285714286 : 1.5625); (2.20089285714286 : 2.13839285714286)]" fixedFrom="Algorithm" fixedTo="Caller" customColor="Black">
+      <controlFlowMoniker Id="7fc92f24-ef74-4895-80d2-d5713fd81eaf" />
+      <relativeChildShapes />
+      <moveableDecoratorHostShapes>
+        <moveableDecoratorHostShape manuallyPlaced="true" absoluteBounds="3.875, 1.3750000000000009, 0.32327830791473389, 0.14800345897674561" shapeFieldName="Guard" />
+      </moveableDecoratorHostShapes>
+      <nodes>
+        <decisionNodeShapeMoniker Id="034039dd-8538-45c1-bf49-f46873a082af" />
+        <decisionNodeShapeMoniker Id="f8141612-f349-4d86-ae17-15aedaca83e1" />
+      </nodes>
+    </controlFlowConnector>
+    <objectNodeShape Id="dcd34853-11b7-492e-93da-764a19dbc418" absoluteBounds="5.375, 1.125, 1, 0.25" customColor="White">
+      <objectNodeMoniker Id="a43a97a9-9f72-40c7-aeec-45d69a46cd89" LastKnownName="Qtd_Dia &gt; 0" />
+    </objectNodeShape>
+    <actionShape Id="4301aeb6-84a5-4254-9348-fda943f10b4d" absoluteBounds="6.75, 2.125, 1.625, 0.375" customColor="161, 199, 231">
+      <opaqueActionMoniker Id="c03222f0-c200-49d9-a362-635045688f5f" LastKnownName="Qtd_Diaria = Qtd_Dia - 1" />
+    </actionShape>
+    <controlFlowConnector edgePoints="[(5.375 : 1.5625); (7.5859375 : 1.5625); (7.5859375 : 2.125)]" manuallyRouted="true" fixedFrom="Caller" fixedTo="Caller" customColor="Black">
+      <controlFlowMoniker Id="b4c25f0d-7a1d-45f4-9271-674e333658b0" />
+      <relativeChildShapes />
+      <moveableDecoratorHostShapes>
+        <moveableDecoratorHostShape manuallyPlaced="true" absoluteBounds="6.8125, 1.3749999999999987, 0.31074577569961548, 0.14800345897674561" shapeFieldName="Guard" />
+      </moveableDecoratorHostShapes>
+      <nodes>
+        <decisionNodeShapeMoniker Id="034039dd-8538-45c1-bf49-f46873a082af" />
+        <actionShapeMoniker Id="4301aeb6-84a5-4254-9348-fda943f10b4d" />
+      </nodes>
+    </controlFlowConnector>
+    <decisionNodeShape Id="5c0b01d5-fb18-47a5-a435-949d931c983a" absoluteBounds="7.375, 3.125, 0.375, 0.375" customColor="185, 212, 238">
+      <decisionNodeMoniker Id="7fe0d220-0ed1-4ad9-93a3-a6dd165d7d7d" LastKnownName="Decision3" />
+      <relativeChildShapes />
+    </decisionNodeShape>
+    <controlFlowConnector edgePoints="[(7.57236842105263 : 2.5); (7.57236842105263 : 3.13486842105263)]" fixedFrom="Algorithm" fixedTo="Caller" customColor="Black">
+      <controlFlowMoniker Id="772d2687-56a1-4057-a753-ba87968ca50a" />
+      <relativeChildShapes />
+      <nodes>
+        <actionShapeMoniker Id="4301aeb6-84a5-4254-9348-fda943f10b4d" />
+        <decisionNodeShapeMoniker Id="5c0b01d5-fb18-47a5-a435-949d931c983a" />
+      </nodes>
+    </controlFlowConnector>
+    <actionShape Id="96b60f11-0048-404d-9f6b-07f11507af27" absoluteBounds="5, 4, 1.75, 0.375" customColor="161, 199, 231">
+      <opaqueActionMoniker Id="c43086dd-6a84-4965-acf0-77c2af85c1f1" LastKnownName="Qtd_Diaria = Qtd_Diaria + 1/2" />
+    </actionShape>
+    <actionShape Id="b1813c59-d65e-4f02-b5eb-81c93ae8a453" absoluteBounds="8.375, 4, 1.75, 0.375" customColor="161, 199, 231">
+      <opaqueActionMoniker Id="5010bd16-9777-414f-ab69-bb008e746bf6" LastKnownName="Qtd_Diaria = Qtd_Diaria + 1" />
+    </actionShape>
+    <controlFlowConnector edgePoints="[(7.73897058823529 : 3.32352941176471); (9.25 : 3.32352941176471); (9.25 : 4)]" fixedFrom="Caller" fixedTo="Caller" customColor="Black">
+      <controlFlowMoniker Id="575c8e58-6cac-4918-bd99-462fc0dd099d" />
+      <relativeChildShapes />
+      <moveableDecoratorHostShapes>
+        <moveableDecoratorHostShape manuallyPlaced="true" absoluteBounds="8.9375, 3.125, 0.31074577569961548, 0.14800345897674561" shapeFieldName="Guard" />
+      </moveableDecoratorHostShapes>
+      <nodes>
+        <decisionNodeShapeMoniker Id="5c0b01d5-fb18-47a5-a435-949d931c983a" />
+        <actionShapeMoniker Id="b1813c59-d65e-4f02-b5eb-81c93ae8a453" />
+      </nodes>
+    </controlFlowConnector>
+    <controlFlowConnector edgePoints="[(7.375 : 3.3125); (5.875 : 3.3125); (5.875 : 4)]" fixedFrom="Algorithm" fixedTo="Caller" customColor="Black">
+      <controlFlowMoniker Id="18e97123-9b3f-4bfd-8953-373b8460ee24" />
+      <relativeChildShapes />
+      <moveableDecoratorHostShapes>
+        <moveableDecoratorHostShape manuallyPlaced="true" absoluteBounds="6.25, 3.125, 0.32327830791473389, 0.14800345897674561" shapeFieldName="Guard" />
+      </moveableDecoratorHostShapes>
+      <nodes>
+        <decisionNodeShapeMoniker Id="5c0b01d5-fb18-47a5-a435-949d931c983a" />
+        <actionShapeMoniker Id="96b60f11-0048-404d-9f6b-07f11507af27" />
+      </nodes>
+    </controlFlowConnector>
+    <objectNodeShape Id="86624e84-845e-42bf-bcbd-339e114a2cf5" absoluteBounds="7.75, 2.875, 1, 0.25" customColor="White">
+      <objectNodeMoniker Id="2acbed08-0b52-43f2-af46-1f59e15feaaf" LastKnownName="Hora_Fim &gt;= 4h" />
+    </objectNodeShape>
+    <objectNodeShape Id="aea2010a-8337-48e7-ab25-1be943d4badc" absoluteBounds="2.375, 1.875, 0.875, 0.25" customColor="White">
+      <objectNodeMoniker Id="040a01e1-210f-44a6-9c3a-20a1c791bbbb" LastKnownName="Tempo &gt;= 6h" />
+    </objectNodeShape>
+    <commentShape Id="b793373e-d949-4769-834e-146c4d19f6c0" absoluteBounds="8.75, 0.75, 3.375, 0.875" customColor="251, 247, 200">
+      <commentMoniker Id="f41a9b0e-51db-4edf-bcb0-8eea45a89c39" />
+      <relativeChildShapes />
+    </commentShape>
+    <activityFinalNodeShape Id="a317cd18-f5a2-47a9-9c1d-8ab7eb0c3308" absoluteBounds="5.25, 6.125, 0.125, 0.125" customColor="89, 89, 89">
+      <activityFinalNodeMoniker Id="94e47dbf-b5e7-44c5-98d9-66debbd54518" LastKnownName="ActivityFinal1" />
+    </activityFinalNodeShape>
+    <actionShape Id="cd0b2436-a963-44ef-9108-01a9558e9b74" absoluteBounds="3.375, 3.25, 1.375, 0.375" customColor="161, 199, 231">
+      <opaqueActionMoniker Id="b9aec5d4-67d9-43b7-961e-826e7a3e1e43" LastKnownName="Qtd_Diaria = 1/2" />
+    </actionShape>
+    <controlFlowConnector edgePoints="[(2.36666666666667 : 2.32083333333333); (4.0625 : 2.32083333333333); (4.0625 : 3.25)]" fixedFrom="Caller" fixedTo="Algorithm" customColor="Black">
+      <controlFlowMoniker Id="7f95d30d-bec3-4be0-bd8d-eab0b8dd5a79" />
+      <relativeChildShapes />
+      <moveableDecoratorHostShapes>
+        <moveableDecoratorHostShape manuallyPlaced="true" absoluteBounds="3.5, 2.125, 0.31074577569961548, 0.14800345897674561" shapeFieldName="Guard" />
+      </moveableDecoratorHostShapes>
+      <nodes>
+        <decisionNodeShapeMoniker Id="f8141612-f349-4d86-ae17-15aedaca83e1" />
+        <actionShapeMoniker Id="cd0b2436-a963-44ef-9108-01a9558e9b74" />
+      </nodes>
+    </controlFlowConnector>
+    <decisionNodeShape Id="3ed245a4-6dfc-42ba-9224-5e819b74ab07" absoluteBounds="9.125, 5, 0.375, 0.375" customColor="185, 212, 238">
+      <decisionNodeMoniker Id="477e1f76-b030-4bd2-8e5c-9cbab31b71cc" LastKnownName="Decision31" />
+      <relativeChildShapes />
+    </decisionNodeShape>
+    <actionShape Id="9aec3eb6-cc7c-4595-9324-cbd9b9ac67f4" absoluteBounds="10, 6, 1.75, 0.375" customColor="161, 199, 231">
+      <opaqueActionMoniker Id="7f54b8c0-41c8-45ca-9ec5-1349f9faaa32" LastKnownName="Qtd_Diaria = Qtd_Diaria + 1/2" />
+    </actionShape>
+    <objectNodeShape Id="70baa4f5-3817-4c52-ab62-a95359c415fb" absoluteBounds="9.5, 4.75, 1, 0.25" customColor="White">
+      <objectNodeMoniker Id="ea475dc1-0926-403a-af7a-8669ba9105f8" LastKnownName="Hora_Fim &gt;= 14h" />
+    </objectNodeShape>
+    <controlFlowConnector edgePoints="[(9.48986486486486 : 5.19763513513514); (10.8947368421053 : 5.19763513513514); (10.8947368421053 : 6)]" fixedFrom="Caller" fixedTo="Caller" customColor="Black">
+      <controlFlowMoniker Id="6b3a61bd-78e7-44f1-9fb3-c25d5fb9b4c1" />
+      <relativeChildShapes />
+      <moveableDecoratorHostShapes>
+        <moveableDecoratorHostShape manuallyPlaced="true" absoluteBounds="10.6875, 5.0000000000000018, 0.31074577569961548, 0.14800345897674561" shapeFieldName="Guard" />
+      </moveableDecoratorHostShapes>
+      <nodes>
+        <decisionNodeShapeMoniker Id="3ed245a4-6dfc-42ba-9224-5e819b74ab07" />
+        <actionShapeMoniker Id="9aec3eb6-cc7c-4595-9324-cbd9b9ac67f4" />
+      </nodes>
+    </controlFlowConnector>
+    <controlFlowConnector edgePoints="[(9.3125 : 4.375); (9.3125 : 5)]" fixedFrom="Algorithm" fixedTo="Caller" customColor="Black">
+      <controlFlowMoniker Id="70ecf4df-5ad2-4f4c-bc63-0c3908c1d64f" />
+      <relativeChildShapes />
+      <nodes>
+        <actionShapeMoniker Id="b1813c59-d65e-4f02-b5eb-81c93ae8a453" />
+        <decisionNodeShapeMoniker Id="3ed245a4-6dfc-42ba-9224-5e819b74ab07" />
+      </nodes>
+    </controlFlowConnector>
+    <controlFlowConnector edgePoints="[(2.1875 : 2.5); (2.1875 : 6.1875); (5.25 : 6.1875)]" fixedFrom="Algorithm" fixedTo="Algorithm" customColor="Black">
+      <controlFlowMoniker Id="f45729f7-a54f-4327-b647-658e06250d34" />
+      <relativeChildShapes />
+      <moveableDecoratorHostShapes>
+        <moveableDecoratorHostShape manuallyPlaced="true" absoluteBounds="1.8125, 4.25, 0.32327830791473389, 0.14800345897674561" shapeFieldName="Guard" />
+      </moveableDecoratorHostShapes>
+      <nodes>
+        <decisionNodeShapeMoniker Id="f8141612-f349-4d86-ae17-15aedaca83e1" />
+        <activityFinalNodeShapeMoniker Id="a317cd18-f5a2-47a9-9c1d-8ab7eb0c3308" />
+      </nodes>
+    </controlFlowConnector>
+    <controlFlowConnector edgePoints="[(5.1875 : 0.875); (5.1875 : 1.375)]" fixedFrom="Algorithm" fixedTo="Algorithm" customColor="Black">
+      <controlFlowMoniker Id="8c298b6a-102d-4ded-a833-a830f6ef928f" />
+      <relativeChildShapes />
+      <nodes>
+        <initialNodeShapeMoniker Id="92858868-8511-4ca9-8260-bf2ec32826c3" />
+        <decisionNodeShapeMoniker Id="034039dd-8538-45c1-bf49-f46873a082af" />
+      </nodes>
+    </controlFlowConnector>
+    <controlFlowConnector edgePoints="[(4.0625 : 3.625); (4.0625 : 5.26041666666667); (5.331142187071 : 5.26041666666667); (5.331142187071 : 6.12784500137281)]" manuallyRouted="true" fixedFrom="Algorithm" fixedTo="Caller" customColor="Black">
+      <controlFlowMoniker Id="5029b668-ef28-4296-a4d1-32cf55d675f8" />
+      <relativeChildShapes />
+      <moveableDecoratorHostShapes>
+        <moveableDecoratorHostShape manuallyPlaced="true" absoluteBounds="3.7935835979878902, 4.256944440305233, 0.125, 0.1341145783662796" shapeFieldName="Guard" />
+      </moveableDecoratorHostShapes>
+      <nodes>
+        <actionShapeMoniker Id="cd0b2436-a963-44ef-9108-01a9558e9b74" />
+        <activityFinalNodeShapeMoniker Id="a317cd18-f5a2-47a9-9c1d-8ab7eb0c3308" />
+      </nodes>
+    </controlFlowConnector>
+    <controlFlowConnector edgePoints="[(10 : 6.1989006514658); (5.37395140475331 : 6.1989006514658)]" fixedFrom="Caller" fixedTo="Algorithm" customColor="Black">
+      <controlFlowMoniker Id="a539baba-1b84-49c7-80fd-3972727aedaf" />
+      <relativeChildShapes />
+      <moveableDecoratorHostShapes>
+        <moveableDecoratorHostShape manuallyPlaced="true" absoluteBounds="7.66858359798789, 6.0183450917710273, 0.125, 0.1341145783662796" shapeFieldName="Guard" />
+      </moveableDecoratorHostShapes>
+      <nodes>
+        <actionShapeMoniker Id="9aec3eb6-cc7c-4595-9324-cbd9b9ac67f4" />
+        <activityFinalNodeShapeMoniker Id="a317cd18-f5a2-47a9-9c1d-8ab7eb0c3308" />
+      </nodes>
+    </controlFlowConnector>
+    <controlFlowConnector edgePoints="[(9.14095744680851 : 5.20345744680851); (5.86416102971611 : 5.20345744680851); (5.86416102971611 : 6.19603983732106); (5.37441382057772 : 6.19603983732106)]" manuallyRouted="true" fixedFrom="Caller" fixedTo="Caller" customColor="Black">
+      <controlFlowMoniker Id="7339643c-2459-4a12-861d-b23ea036eda6" />
+      <relativeChildShapes />
+      <moveableDecoratorHostShapes>
+        <moveableDecoratorHostShape manuallyPlaced="true" absoluteBounds="7.45345744680851, 5.01595744680851, 0.32327830791473389, 0.14800345897674561" shapeFieldName="Guard" />
+      </moveableDecoratorHostShapes>
+      <nodes>
+        <decisionNodeShapeMoniker Id="3ed245a4-6dfc-42ba-9224-5e819b74ab07" />
+        <activityFinalNodeShapeMoniker Id="a317cd18-f5a2-47a9-9c1d-8ab7eb0c3308" />
+      </nodes>
+    </controlFlowConnector>
+    <controlFlowConnector edgePoints="[(5.87741268382353 : 4.375); (5.87741268382353 : 6.20885894144292); (5.37123708896803 : 6.20885894144292)]" fixedFrom="Caller" fixedTo="Caller" customColor="Black">
+      <controlFlowMoniker Id="5b406331-0721-4380-b81c-35e558cf2d07" />
+      <relativeChildShapes />
+      <moveableDecoratorHostShapes>
+        <moveableDecoratorHostShape manuallyPlaced="true" absoluteBounds="5.5772437818114184, 4.694444440305233, 0.125, 0.1341145783662796" shapeFieldName="Guard" />
+      </moveableDecoratorHostShapes>
+      <nodes>
+        <actionShapeMoniker Id="96b60f11-0048-404d-9f6b-07f11507af27" />
+        <activityFinalNodeShapeMoniker Id="a317cd18-f5a2-47a9-9c1d-8ab7eb0c3308" />
+      </nodes>
+    </controlFlowConnector>
+  </nestedChildShapes>
+</activityDiagram>

@@ -1,0 +1,157 @@
+﻿<div class="widget">
+            <div class="widget-header">
+                <div class="title">
+                    Lista de Frequências
+                </div>
+            </div>
+            <div class="widget-body">
+                <div id="divdatagrid1" style="width: 100%; overflow: scroll;" align="center">
+                    <asp:GridView ID="GridView1" runat="server" AutoGenerateColumns="False" DataKeyNames="idAluno"
+                        EmptyDataText="Não possui registro." OnRowCreated="GridView1_RowCreated" ViewStateMode="Disabled"
+                        PageSize="15" OnRowDataBound="GridView1_RowDataBound" CssClass="table-condensed"
+                        AllowPaging="True">
+                        <Columns>
+                            <%-- Campos somente leitura--%>
+                            <asp:TemplateField HeaderText="Id" Visible="False">
+                                <ItemTemplate>
+                                    <asp:Label ID="IdLabel" runat="server" Text='<%# Eval("idAluno") %>'></asp:Label>
+                                </ItemTemplate>
+                            </asp:TemplateField>
+                            <asp:BoundField DataField="OrdemChamada" HeaderText="#" SortExpression="" InsertVisible="False">
+                                <HeaderStyle CssClass="text-center" />
+                                <ItemStyle CssClass="text-center" />
+                            </asp:BoundField>
+                            <asp:BoundField DataField="RM" HeaderText="RM" SortExpression="" InsertVisible="False"
+                                Visible="False">
+                                <HeaderStyle CssClass="text-center" />
+                                <ItemStyle CssClass="text-center" />
+                            </asp:BoundField>
+                            <asp:BoundField DataField="Nome" HeaderText="Nome do Aluno" SortExpression="" InsertVisible="False">
+                                <HeaderStyle CssClass="text-center" />
+                                <ItemStyle CssClass="text-left" />
+                            </asp:BoundField>
+                            <asp:BoundField DataField="DataNascimento" HeaderText="Data de Nascimento" SortExpression=""
+                                InsertVisible="False" DataFormatString="{0:dd/MM/yyyy}">
+                                <HeaderStyle CssClass="text-center" />
+                                <ItemStyle CssClass="text-center" />
+                            </asp:BoundField>
+                            <%-- Frequencia--%>
+                            <asp:BoundField DataField="Frequencia1" HeaderText="Frequencia1" SortExpression=""
+                                InsertVisible="False">
+                                <HeaderStyle CssClass="text-center" />
+                                <ItemStyle CssClass="text-center" />
+                            </asp:BoundField>
+                            <asp:BoundField DataField="Frequencia2" HeaderText="Frequencia2" SortExpression=""
+                                InsertVisible="False">
+                                <HeaderStyle CssClass="text-center" />
+                                <ItemStyle CssClass="text-center" />
+                            </asp:BoundField>
+                            <asp:BoundField DataField="Frequencia3" HeaderText="Frequencia3" SortExpression=""
+                                InsertVisible="False">
+                                <HeaderStyle CssClass="text-center" />
+                                <ItemStyle CssClass="text-center" />
+                            </asp:BoundField>
+                            <asp:BoundField DataField="Frequencia4" HeaderText="Frequencia4" SortExpression=""
+                                InsertVisible="False">
+                                <HeaderStyle CssClass="text-center" />
+                                <ItemStyle CssClass="text-center" />
+                            </asp:BoundField>
+                            <asp:BoundField DataField="Frequencia5" HeaderText="Frequencia5" SortExpression=""
+                                InsertVisible="False">
+                                <HeaderStyle CssClass="text-center" />
+                                <ItemStyle CssClass="text-center" />
+                            </asp:BoundField>
+                            <asp:BoundField DataField="Frequencia6" HeaderText="Frequencia6" SortExpression=""
+                                InsertVisible="False">
+                                <HeaderStyle CssClass="text-center" />
+                                <ItemStyle CssClass="text-center" />
+                            </asp:BoundField>
+                            <asp:BoundField DataField="Frequencia7" HeaderText="Frequencia7" SortExpression=""
+                                InsertVisible="False">
+                                <HeaderStyle CssClass="text-center" />
+                                <ItemStyle CssClass="text-center" />
+                            </asp:BoundField>
+                            <asp:BoundField DataField="Frequencia8" HeaderText="Frequencia8" SortExpression=""
+                                InsertVisible="False">
+                                <HeaderStyle CssClass="text-center" />
+                                <ItemStyle CssClass="text-center" />
+                            </asp:BoundField>
+                            <asp:BoundField DataField="Frequencia9" HeaderText="Frequencia9" SortExpression=""
+                                InsertVisible="False">
+                                <HeaderStyle CssClass="text-center" />
+                                <ItemStyle CssClass="text-center" />
+                            </asp:BoundField>
+                            <asp:BoundField DataField="Frequencia10" HeaderText="Frequencia10" SortExpression=""
+                                InsertVisible="False">
+                                <HeaderStyle CssClass="text-center" />
+                                <ItemStyle CssClass="text-center" />
+                            </asp:BoundField>
+                        </Columns>
+                        <HeaderStyle BackColor="#fbeaeb" />
+                        <PagerSettings Visible="False" />
+                        <RowStyle CssClass="cursor-pointer" BackColor="#dddddd" />
+                        <AlternatingRowStyle BackColor="#f9f9f9" />
+                    </asp:GridView>
+                </div>
+            </div>
+            <div class="container-fluid">
+                <div class="row-fluid">
+                    <div class="pagination pagination-right">
+                        <asp:Repeater ID="rptPager" runat="server" OnItemCommand="rptPager_ItemCommand">
+                            <HeaderTemplate>
+                                <ul>
+                                    <%if (GridView1.PageIndex > 0)
+                                      {%>
+                                    <li>
+                                        <asp:LinkButton ID="lnkPageAnteriorEnab" runat="server" Text="«" CommandName="Prior"></asp:LinkButton>
+                                    </li>
+                                    <%}
+                                      else
+                                      { %>
+                                    <li class="disabled">
+                                        <asp:LinkButton ID="lnkPageAnteriorDisab" runat="server" Text="«"></asp:LinkButton>
+                                    </li>
+                                    <% } %>
+                            </HeaderTemplate>
+                            <ItemTemplate>
+                                <li class='<%# Convert.ToInt32(Eval("Value")) == GridView1.PageIndex ? "active" : ""%>'>
+                                    <asp:LinkButton ID="lnkPage" runat="server" Text='<%#Eval("Text") %>' CommandName="Select"
+                                        CommandArgument='<%# Eval("Value") %>'></asp:LinkButton>
+                                </li>
+                            </ItemTemplate>
+                            <FooterTemplate>
+                                <%if (GridView1.PageIndex < GridView1.PageCount - 1)
+                                  {%>
+                                <li>
+                                    <asp:LinkButton ID="lnkPageProximoEnab" runat="server" Text="»" CommandName="Next"></asp:LinkButton>
+                                </li>
+                                <%}
+                                  else
+                                  { %>
+                                <li class="disabled">
+                                    <asp:LinkButton ID="lnkPageProximoDisab" runat="server" Text="»"></asp:LinkButton>
+                                </li>
+                                <% } %>
+                                </ul>
+                            </FooterTemplate>
+                        </asp:Repeater>
+                    </div>
+                    <div class="clearfix">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="btn-toolbar" style="margin: 0; text-align: right">
+            <div class="btn-group">
+                <asp:Button ID="btnAddFrequencia" runat="server" CssClass="btn btn-primary" TabIndex="-1"
+                    Text="Lançar Frequência" OnClick="btnInserirFrequencia_Click" />
+            </div>
+            <div class="btn-group">
+                <asp:Button ID="btnGoToConteudoMinistrado" runat="server" CssClass="btn btn-primary"
+                    TabIndex="-1" Text="Lançar Conteúdo" OnClick="btnGoToConteudoMinistrado_Click" />
+            </div>
+            <div class="btn-group">
+                <asp:Button ID="btnRetPesquisa" runat="server" CssClass="btn" TabIndex="-1" Text="Voltar para os Filtros"
+                    OnClick="btnRetPesquisa_Click" />
+            </div>
+        </div>

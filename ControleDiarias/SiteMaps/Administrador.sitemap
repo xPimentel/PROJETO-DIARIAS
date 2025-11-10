@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<siteMap xmlns="http://schemas.microsoft.com/AspNet/SiteMap-File-1.0" >
+
+  <!--
+  Acessos:
+  0 = Sem Acesso
+  1 = Administrador
+  2 =	Pagamento
+  3 =	Prestação de Contas
+  4	= Consulta
+  5	= Solicitante
+  -->
+
+  <siteMapNode     url=""                                                           title=""                                      description="">
+    <siteMapNode   url="~/Default.aspx"                                             title="Início"                                description="Início"/>
+    <siteMapNode                                                                    title="Cadastro"                              description="Cadastro">
+      <siteMapNode url="~/View/Cadastro/CadastrarGerencia.aspx"                     title="Gerência"                              description="Cadastrar Gerência"></siteMapNode>
+      <siteMapNode url="~/View/Cadastro/CadastrarServidor.aspx"                     title="Servidor"                              description="Cadastrar Servidor"></siteMapNode>
+      <!-- Foi desabilitado o acesso desse cadastros, pois os registros atuais não podem ser editados em virtude se seus códigos estarem implementado em regras pelo sistema 
+      <siteMapNode url="~/View/Cadastro/CadastrarTipoDiaria.aspx"                   title="Tipo de Diária"                        description="Cadastrar um novo Tipo de Diária"></siteMapNode>
+      <siteMapNode url="~/View/Cadastro/CadastrarTipoBaixa.aspx"                    title="Tipo de Baixa"                         description="Cadastrar um novo Tipo de Baixa"></siteMapNode>
+      <siteMapNode url="~/View/Cadastro/CadastrarTipoPrestouConta.aspx"             title="Tipo Prestou Conta"                    description="Cadastrar um novo Tipo de Prestação de Contas" ></siteMapNode>
+      <siteMapNode url="~/View/Cadastro/CadastrarTipoPendencia.aspx"                title="Tipo de Pendência"                     description="Cadastrar um novo Tipo de Pendência"></siteMapNode>
+       -->
+      <siteMapNode url="~/View/Cadastro/CadastrarUsuario.aspx"                      title="Usuário"                               description="Cadastrar Usuários"></siteMapNode>
+      <siteMapNode url="~/View/Cadastro/CadastrarNoticia.aspx"                      title="Notícias"                              description="Cadastrar Notícias"></siteMapNode>
+      <siteMapNode url="~/View/Cadastro/CadastrarManual.aspx"                       title="Manual"                                description="Cadastrar Manual"></siteMapNode>
+      <siteMapNode url="~/View/Cadastro/CadastrarFAQ.aspx"                          title="FAQ"                                   description="Cadastrar FAQ"></siteMapNode>
+      <siteMapNode url="~/View/Cadastro/CadastrarValorDiaria.aspx"                  title="Valor de Diária Estadual"                       description="Cadastrar Valor de Diária"></siteMapNode>
+	  <siteMapNode url="~/View/Cadastro/CadastrarValorDiariaFederal.aspx"           title="Valor de Diária Federal"               description="Cadastrar Valor de Diária com verba federal"></siteMapNode>
+      <siteMapNode url="~/View/Cadastro/CadastrarArquivoPagamento.aspx"             title="Arquivo de Pagamentos"                 description="Cadastrar um novo Arquivo de Pagamentos"></siteMapNode>
+      <siteMapNode url="~/View/Cadastro/VerificarArquivoPagamento.aspx"             title="Verificar Arquivo de Pagamentos"       description="Verificar e corrigir registros do Arquivo de Pagamentos com Código da Solicitação duplicados"></siteMapNode>
+    </siteMapNode>
+    <siteMapNode                                                                    title="Controle"                              description="Controle">
+      <siteMapNode url="~/View/Controle/CadastrarDiaria.aspx"                       title="Diárias"                               description="Registrar Diárias"></siteMapNode>
+      <siteMapNode url="~/View/Controle/CadastrarProcessoDiaria.aspx"               title="Diárias Online"                        description="Registrar Diárias Online"></siteMapNode>
+      <siteMapNode url="~/View/Controle/PrestacaoConta.aspx"                        title="Prestação de Contas"                   description="Prestação de Contas"></siteMapNode>
+    </siteMapNode>
+    <siteMapNode                                                                    title="Solicitação"                           description="Solicitação">
+      <siteMapNode url="~/View/Solicitacao/SolicitacaoDeDiarias.aspx"               title="Solicitação de Diária"                 description="Solicitar Diárias"></siteMapNode>
+      <siteMapNode url="~/View/Solicitacao/RestaurarSolicitacao.aspx"               title="Restaurar Solicitação de Diária"       description="Recuperar Solicitações de Diárias Excluídas"></siteMapNode>    
+    </siteMapNode>
+    <siteMapNode                                                                    title="Formulários"                           description="Formulários de Prestação de Contas">
+      <siteMapNode url="~/View/Formulario/RelatorioDeViagem.aspx"                   title="Relatório de Viagem"                   description="Relatório de Viagem"></siteMapNode>
+      <siteMapNode url="~/View/Formulario/BoletimDeDiarias.aspx"                    title="Boletim de Diárias"                    description="Boletim de Diárias"></siteMapNode>
+    </siteMapNode>
+    <siteMapNode                                                                    title="Relatórios"                            description="Relatórios">
+      <siteMapNode url="~/View/Relatorio/RelatorioDeDiarias.aspx"                   title="Listagem de Diárias"                   description="Listagem de Diárias"></siteMapNode>
+      <siteMapNode url="~/View/Relatorio/RelatorioDePrestacaoDeContaAprovacao.aspx" title="Prestação de Contas por Aprovação"     description="Relatório de Prestação de Contas por Status"></siteMapNode>
+      <siteMapNode url="~/View/Relatorio/RelatorioDePrestacaoDeConta.aspx"          title="Prestação de Contas por Gerência"      description="Relatório de Prestação de Contas Agrupado por Gerência"></siteMapNode>
+      <siteMapNode url="~/View/Relatorio/RelatorioDePrestacaoDeContaEmAtraso.aspx"  title="Prestação de Contas em Atraso"         description="Relatório dos Servidores que Não Prestaram Conta nos Últimos 15 dias no Ano Atual"></siteMapNode>
+      <siteMapNode url="~/View/Relatorio/RelatorioDeSolicitacao.aspx"               title="Solicitações de Diárias"               description="Relatório de Solicitações de Diárias"></siteMapNode>
+      <siteMapNode url="~/View/Relatorio/RelatorioDePagamento.aspx"                 title="Pagamento de Diárias"                  description="Relatório de Pagamento de Diárias"></siteMapNode>
+      <siteMapNode url="~/View/Relatorio/RelatorioDePagamentoProcesso.aspx"         title="Listagem de Pagamentos de Diárias"     description="Relatório com Listagem de Pagamento de Diárias por Processo e Servidor"></siteMapNode>
+      <siteMapNode url="~/View/Relatorio/RelatorioDePagamentoGerencia.aspx"         title="Pagamento de Diárias por Gerência"     description="Relatório de Pagamento de Diárias por Gerência"></siteMapNode>
+      <siteMapNode url="~/View/Relatorio/RelatorioDePagamentoEstat.aspx"            title="Estatísticas de Pagamento de Diárias"  description="Relatório Estatístico de Pagamento de Diárias"></siteMapNode>
+      <siteMapNode url="~/View/Relatorio/RelatorioDeQtdDiariaProcesso.aspx"         title="Quantidade de Diárias/Processos"       description="Relatório com a Quantidade de Diárias/Processos por Status e Gerência"></siteMapNode>
+      <siteMapNode url="~/View/Relatorio/RelatorioDeProcessoStatus.aspx"            title="Processos/Servidores por Status"       description="Relatório com a Processos/Servidores por Status"></siteMapNode>
+      <!--<siteMapNode url="~/View/Relatorio/ConsultaProcessoSepWeb.aspx"               title="Consulta Processo"                     description="SEP"></siteMapNode>-->
+      <siteMapNode url="~/View/Relatorio/RelatorioDeCentroDeCustoResumido.aspx"     title="Pagamento Centro de Custo - Resumido"  description="Relatórios de pagamentos por Centro de Custo - Resumido"></siteMapNode>
+      <siteMapNode url="~/View/Relatorio/RelatorioDeCentroDeCustoDetalhado.aspx"     title="Pagamento Centro de Custo - Detalhado"  description="Relatórios de pagamentos por Centro de Custo - Detalhado"></siteMapNode>
+    </siteMapNode>
+    <siteMapNode                                                                    title="Contato"                               description="Contato">
+      <siteMapNode url="~/View/Contato/Comunica.aspx"                               title="Email"                                 description="Email"></siteMapNode>
+    </siteMapNode>
+    <!-- <siteMapNode url="~/FrmEmConstrucao.aspx"                                  title="EmConstrução"                          description="EmConstrução"></siteMapNode> -->
+    <siteMapNode                                                                    title="Ajuda"                                 description="Ajuda">
+      <siteMapNode url="~/View/Ajuda/Manual.aspx"                                   title="Manual"                                 description="Manual"></siteMapNode>
+      <siteMapNode url="~/View/Ajuda/PerguntasFrequentes.aspx"                      title="Faq"                                 description="Faq"></siteMapNode>
+    </siteMapNode>
+    <siteMapNode  url="~/Logoff.aspx"                                               title="Sair"                                  description="Sair" />
+  </siteMapNode>
+</siteMap>
